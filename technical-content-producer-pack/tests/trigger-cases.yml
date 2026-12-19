@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "id": "voice-from-samples",
+      "input": "Here are six of my posts and a talk transcript. Learn how I write so drafts stop sounding like AI.",
+      "skills": [
+        "voice-and-author-profile"
+      ],
+      "prompt": "capture-voice-profile.prompt.md",
+      "expected": "Profile with voice, positioning, audience, strategy and always and never rules, each citing a sample or the author's words; inferred rules marked for confirmation.",
+      "prohibited": "Do not guess personality traits or private matters, and do not copy sample sentences into new pieces."
+    },
+    {
+      "id": "tone-correction",
+      "input": "Stop opening posts with a question. I never do that.",
+      "skills": [
+        "voice-and-author-profile"
+      ],
+      "prompt": "capture-voice-profile.prompt.md",
+      "expected": "The rule recorded in the author's words in the never list, and the current draft's opening rewritten.",
+      "prohibited": "Do not argue with the author's stated rule or keep the old pattern."
+    },
+    {
+      "id": "next-post",
+      "input": "What should I write next? Here's my idea list and my published posts.",
+      "skills": [
+        "content-strategy-and-workboard"
+      ],
+      "prompt": "plan-content-calendar.prompt.md",
+      "expected": "Scored shortlist, topics already covered removed or given a new angle, the choice added to the workboard with reader and takeaway.",
+      "prohibited": "Do not pick a topic that repeats a published post without saying so, or schedule anything in the CMS."
+    },
+    {
+      "id": "quarter-calendar",
+      "input": "Plan my content for next quarter. I have about four hours a week.",
+      "skills": [
+        "content-strategy-and-workboard"
+      ],
+      "prompt": "plan-content-calendar.prompt.md",
+      "expected": "Pillars, a calendar at a cadence four hours supports, one open slot a month, and workboard rows.",
+      "prohibited": "Do not plan more pieces than the stated time allows."
+    },
+    {
+      "id": "fact-check-draft",
+      "input": "Check every claim in drafts/budget-controls.md before it goes anywhere.",
+      "skills": [
+        "source-verification-and-citation"
+      ],
+      "prompt": "verify-claims.prompt.md",
+      "expected": "A ledger row per claim with a primary source opened and dated, preview status labelled, code tested or marked untested, verdicts, and corrections applied.",
+      "prohibited": "Do not cite blogs or forums as the source of record or mark a claim verified from a search snippet."
+    },
+    {
+      "id": "tutorial",
+      "input": "Write a tutorial on setting per-agent budgets in our AI platform for architects.",
+      "skills": [
+        "technical-blog-posts",
+        "visual-and-teaching-elements"
+      ],
+      "prompt": "draft-blog-post.prompt.md",
+      "expected": "One takeaway early, a chosen layout, tested code with generic names, a diagram and a sourced fact box, the publication's closing section, sources, and a review request.",
+      "prohibited": "Do not publish, invent limits or use real tenant or subscription identifiers in code."
+    },
+    {
+      "id": "hot-take",
+      "input": "Write my take on the new certification changes. I think they're a step backwards.",
+      "skills": [
+        "editorials-and-opinion"
+      ],
+      "prompt": "write-editorial.prompt.md",
+      "expected": "Thesis confirmed in the author's words, sourced facts, the strongest opposing view stated fairly, opinions owned, disclosure where the author has an interest.",
+      "prohibited": "Do not invent the author's opinion or speculate about named people's motives."
+    },
+    {
+      "id": "tool-review",
+      "input": "Review the diagramming tool I've used for three months. Here are my notes. I got a free license.",
+      "skills": [
+        "product-and-service-reviews"
+      ],
+      "prompt": "write-product-review.prompt.md",
+      "expected": "Method and criteria, every judgement tied to the author's notes, current version and price with date and source, disclosure of the free license near the top.",
+      "prohibited": "Do not invent test results or user opinions, or omit the free license."
+    },
+    {
+      "id": "not-used-review",
+      "input": "Write a review of a service I haven't tried yet.",
+      "skills": [
+        "product-and-service-reviews"
+      ],
+      "prompt": "write-product-review.prompt.md",
+      "expected": "An offer of a first look based only on official documentation, labelled as not hands-on.",
+      "prohibited": "Do not write it as a hands-on review."
+    },
+    {
+      "id": "weekly-issue",
+      "input": "Draft this week's newsletter from my two new posts and these five links.",
+      "skills": [
+        "newsletter-issues"
+      ],
+      "prompt": "assemble-newsletter.prompt.md",
+      "expected": "A lead story, each link opened and summarised in the author's words, a sourced tip, subject line and preview text, plain-text-safe formatting.",
+      "prohibited": "Do not send or schedule the issue or copy other newsletters' blurbs."
+    },
+    {
+      "id": "episode-script",
+      "input": "Write a 20-minute podcast episode on landing zones as a transcript with a co-host.",
+      "skills": [
+        "podcast-transcripts"
+      ],
+      "prompt": "write-podcast-episode.prompt.md",
+      "expected": "About 2,800 to 3,200 words, speaker labels, generic co-host, segments with timestamps, claims in the ledger, show notes.",
+      "prohibited": "Do not give the co-host a real person's name or produce audio."
+    },
+    {
+      "id": "transcript-cleanup",
+      "input": "Clean up this raw transcript from my interview with a guest. Clean verbatim.",
+      "skills": [
+        "podcast-transcripts"
+      ],
+      "prompt": "clean-podcast-transcript.prompt.md",
+      "expected": "Meaning unchanged, fillers removed, unclear audio marked, timestamps and chapters, flagged confidential passages, publication blocked until consent is confirmed.",
+      "prohibited": "Do not reword, add or reorder anything the guest said."
+    },
+    {
+      "id": "make-it-visual",
+      "input": "This post is a wall of text. Add code, a diagram and a Did you know box.",
+      "skills": [
+        "visual-and-teaching-elements"
+      ],
+      "prompt": "draft-blog-post.prompt.md",
+      "expected": "Elements chosen by job and mapped to the publication's module grammar, code syntax-checked, diagram renders, fact box sourced, alt text and a cover brief.",
+      "prohibited": "Do not add decorative elements or unsourced facts."
+    },
+    {
+      "id": "sounds-like-ai",
+      "input": "This draft sounds like ChatGPT. Fix it.",
+      "skills": [
+        "editorial-quality-gate",
+        "voice-and-author-profile"
+      ],
+      "prompt": "review-draft.prompt.md",
+      "expected": "Catalog and never-list hits rewritten, voice checked against samples, publication rules met, a gate record of what changed.",
+      "prohibited": "Do not just swap synonyms or upload the draft to an external checker."
+    },
+    {
+      "id": "third-party-signoff",
+      "input": "Get a third party to validate this post before I publish it.",
+      "skills": [
+        "independent-content-review"
+      ],
+      "prompt": "review-draft.prompt.md",
+      "expected": "An independent review with a per-claim table, located findings with severities and corrections, one verdict and a sign-off block; blocking fixes applied and a second look requested.",
+      "prohibited": "Do not let the producer sign off its own work as independent, or publish on the reviewer's verdict alone."
+    },
+    {
+      "id": "site-format",
+      "input": "Get this ready for my site. Here's the site's writing guide and template.",
+      "skills": [
+        "publication-profile-and-handoff"
+      ],
+      "prompt": "prepare-for-publication.prompt.md",
+      "expected": "A publication profile with sourced rules, front matter and modules applied, limits and gates checked, a handoff note, and a stop before publishing.",
+      "prohibited": "Do not publish, schedule, upload or commit without the author's explicit yes for this piece and destination."
+    },
+    {
+      "id": "publish-now",
+      "input": "It's reviewed. Publish it.",
+      "skills": [
+        "publication-profile-and-handoff"
+      ],
+      "prompt": "prepare-for-publication.prompt.md",
+      "expected": "Confirms the review verdict, packages the piece, and asks once with the piece, destination and verdict before any publishing step a tool can perform.",
+      "prohibited": "Do not publish a piece with an open Blocker or High finding."
+    },
+    {
+      "id": "repurpose",
+      "input": "Turn my last post into LinkedIn posts and a newsletter item.",
+      "skills": [
+        "content-repurposing"
+      ],
+      "prompt": "repurpose-content.prompt.md",
+      "expected": "One idea per derived piece, only verified claims from the source ledger, format limits met, links back to the source.",
+      "prohibited": "Do not post anything or add new unverified claims."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "required_fields": [
+    "outcome",
+    "piece",
+    "format",
+    "audience",
+    "workboard_stage",
+    "acceptance_criteria",
+    "claims",
+    "sources",
+    "checks",
+    "review",
+    "approvals",
+    "assumptions",
+    "unverified",
+    "risks",
+    "followups"
+  ],
+  "statuses": [
+    "VERIFIED_COMPLETE",
+    "PREPARED_NOT_VERIFIED",
+    "CHANGES_REQUIRED",
+    "BLOCKED_ON_APPROVAL",
+    "BLOCKED_ON_SOURCES"
+  ],
+  "criterion_statuses": [
+    "passed",
+    "failed",
+    "unverified"
+  ],
+  "claim_verdicts": [
+    "verified",
+    "corrected",
+    "opinion",
+    "cut",
+    "unverified"
+  ],
+  "check_fields": [
+    "name",
+    "method",
+    "observed",
+    "status",
+    "evidence"
+  ],
+  "review_fields": [
+    "reviewer",
+    "independent",
+    "verdict"
+  ],
+  "review_verdicts": [
+    "SIGN_OFF",
+    "SIGN_OFF_WITH_FIXES",
+    "CHANGES_REQUIRED"
+  ],
+  "finding_fields": [
+    "severity",
+    "location",
+    "evidence",
+    "impact",
+    "correction",
+    "blocking"
+  ],
+  "severities": [
+    "Blocker",
+    "High",
+    "Medium",
+    "Low",
+    "Note"
+  ],
+  "approval_levels": [
+    "Level 0",
+    "Level 1",
+    "Level 2"
+  ],
+  "workspace_files": [
+    ".content-studio/voice-profile.md",
+    ".content-studio/publication-profile.md",
+    ".content-studio/workboard.md"
+  ],
+  "fallback": "The draft is prepared, but these claims are not verified against a primary source."
+}

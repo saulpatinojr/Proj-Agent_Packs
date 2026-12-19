@@ -1,0 +1,32 @@
+{
+  "listed_on": "2026-12-19",
+  "fetched": false,
+  "note": "These are general editorial references the skills draw on as background. None was fetched while building this pack, and none is quoted. Product facts in any piece come from the product's own official documentation at the time of writing, through source-verification-and-citation.",
+  "sources": [
+    {
+      "id": "ftc-endorsement-guides",
+      "url": "https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews",
+      "application": "Disclosure of sponsorship, free products and affiliate links in reviews (US); check local rules elsewhere."
+    },
+    {
+      "id": "google-developer-style-guide",
+      "url": "https://developers.google.com/style",
+      "application": "General technical writing conventions such as link text, code samples and procedures."
+    },
+    {
+      "id": "microsoft-writing-style-guide",
+      "url": "https://learn.microsoft.com/style-guide/welcome/",
+      "application": "General technical writing conventions and bias-free language."
+    },
+    {
+      "id": "mermaid-docs",
+      "url": "https://mermaid.js.org/intro/",
+      "application": "Diagram syntax for visual-and-teaching-elements."
+    },
+    {
+      "id": "wcag-images",
+      "url": "https://www.w3.org/WAI/tutorials/images/",
+      "application": "Alt text guidance for images."
+    }
+  ]
+}

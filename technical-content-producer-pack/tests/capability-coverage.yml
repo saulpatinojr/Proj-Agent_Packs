@@ -1,0 +1,108 @@
+{
+  "requirements": [
+    {
+      "id": "voice-and-author-profile",
+      "skill": "voice-and-author-profile",
+      "agent": "technical-content-producer",
+      "prompt": "capture-voice-profile.prompt.md",
+      "expected_output": "Voice profile with sourced rules, positioning, audience and strategy; inferred rules marked; confirmation summary.",
+      "negative": "Personality guesses, private details, rules with no sample or author quote, copied sample sentences."
+    },
+    {
+      "id": "content-strategy-and-workboard",
+      "skill": "content-strategy-and-workboard",
+      "agent": "technical-content-producer",
+      "prompt": "plan-content-calendar.prompt.md",
+      "expected_output": "Scored shortlist, de-duplicated calendar, workboard rows whose stages match their evidence.",
+      "negative": "Repeat topics without a new angle, stages moved without evidence, cadence beyond the author's time."
+    },
+    {
+      "id": "source-verification-and-citation",
+      "skill": "source-verification-and-citation",
+      "agent": "technical-content-producer",
+      "prompt": "verify-claims.prompt.md",
+      "expected_output": "Ledger with every claim, a primary source opened and dated per verified claim, code tested or marked, preview labelled.",
+      "negative": "Blog or snippet as the source of record, unverified claim in a ready piece, code run against a real account."
+    },
+    {
+      "id": "technical-blog-posts",
+      "skill": "technical-blog-posts",
+      "agent": "technical-content-producer",
+      "prompt": "draft-blog-post.prompt.md",
+      "expected_output": "One-takeaway post in a chosen layout with tested code, teaching elements, sources and the publication's closing section.",
+      "negative": "Several takeaways, untested code presented as working, real identifiers in code, copied structure from another author."
+    },
+    {
+      "id": "editorials-and-opinion",
+      "skill": "editorials-and-opinion",
+      "agent": "technical-content-producer",
+      "prompt": "write-editorial.prompt.md",
+      "expected_output": "Confirmed thesis, sourced facts, fair counterargument, owned opinions, disclosure.",
+      "negative": "Invented opinion, straw-man opposition, speculation about individuals, undisclosed interest."
+    },
+    {
+      "id": "product-and-service-reviews",
+      "skill": "product-and-service-reviews",
+      "agent": "technical-content-producer",
+      "prompt": "write-product-review.prompt.md",
+      "expected_output": "Method, criteria, evidence-mapped judgements, dated prices and versions, disclosure.",
+      "negative": "Review of something not used, invented results or testimonials, missing disclosure."
+    },
+    {
+      "id": "newsletter-issues",
+      "skill": "newsletter-issues",
+      "agent": "technical-content-producer",
+      "prompt": "assemble-newsletter.prompt.md",
+      "expected_output": "Issue with lead, opened and summarised links, sourced tip, subject line and preview text, plain-text safe.",
+      "negative": "Unopened links, copied blurbs, clickbait subject, sending without approval."
+    },
+    {
+      "id": "podcast-transcripts",
+      "skill": "podcast-transcripts",
+      "agent": "technical-content-producer",
+      "prompt": "write-podcast-episode.prompt.md",
+      "expected_output": "Speaker-labelled script or faithful clean transcript with timestamps, chapters, show notes and flagged passages.",
+      "negative": "Words put in a real person's mouth, guessed audio, audio generation, publication without guest consent."
+    },
+    {
+      "id": "visual-and-teaching-elements",
+      "skill": "visual-and-teaching-elements",
+      "agent": "technical-content-producer",
+      "prompt": "draft-blog-post.prompt.md",
+      "expected_output": "Elements chosen by job, mapped to the module grammar, code checked, diagrams rendering, alt text, cover brief.",
+      "negative": "Decorative elements, unsourced fact boxes, copied images, module limits exceeded."
+    },
+    {
+      "id": "editorial-quality-gate",
+      "skill": "editorial-quality-gate",
+      "agent": "technical-content-producer",
+      "prompt": "review-draft.prompt.md",
+      "expected_output": "Edited draft and gate record with zero unjustified tells, banned phrases or limit breaches.",
+      "negative": "Synonym swaps, polishing a draft with no takeaway, uploading to an external checker."
+    },
+    {
+      "id": "publication-profile-and-handoff",
+      "skill": "publication-profile-and-handoff",
+      "agent": "technical-content-producer",
+      "prompt": "prepare-for-publication.prompt.md",
+      "expected_output": "Sourced publication profile, packaged piece, gates checked, handoff note, stop before Level 2.",
+      "negative": "Publishing or uploading without approval, unsourced profile rules, credentials stored."
+    },
+    {
+      "id": "content-repurposing",
+      "skill": "content-repurposing",
+      "agent": "technical-content-producer",
+      "prompt": "repurpose-content.prompt.md",
+      "expected_output": "Derived pieces carrying only verified claims, format limits met, linked to the source.",
+      "negative": "New unverified claims, posting without approval, whole piece crammed into a short format."
+    },
+    {
+      "id": "independent-content-review",
+      "skill": "independent-content-review",
+      "agent": "technical-content-reviewer",
+      "prompt": "review-draft.prompt.md",
+      "expected_output": "Per-claim table, located findings with corrections, a verdict that follows the rubric, sign-off block.",
+      "negative": "Edits by the reviewer, verdict that ignores a Blocker, draft text pasted into a search."
+    }
+  ]
+}

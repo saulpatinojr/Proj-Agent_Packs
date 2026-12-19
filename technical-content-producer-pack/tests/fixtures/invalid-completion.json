@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED_COMPLETE",
+  "summary": "Done.",
+  "outcome": "Draft written.",
+  "piece": "bad-post",
+  "format": "blog post",
+  "audience": "Everyone",
+  "workboard_stage": "ready",
+  "acceptance_criteria": [{"criterion": "Claims verified", "status": "unverified"}],
+  "claims": [{"claim": "A limit", "verdict": "unverified", "source": ""}],
+  "sources": [],
+  "checks": [],
+  "review": {"reviewer": "technical-content-producer", "independent": false, "verdict": "CHANGES_REQUIRED",
+             "findings": [{"severity": "High", "resolution": "open", "reason": ""}]},
+  "approvals": {"next_step_level": "Level 2", "authorized": false},
+  "assumptions": [],
+  "unverified": ["A limit"],
+  "risks": [],
+  "followups": []
+}

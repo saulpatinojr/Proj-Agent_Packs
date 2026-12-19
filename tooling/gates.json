@@ -1,0 +1,28 @@
+{
+  "profiles": {
+    "agent-packs": {
+      "detect": {
+        "any_file": ["tooling/root_manifest.py"]
+      },
+      "gates": [
+        {
+          "id": "root-manifest",
+          "command": ["{python}", "tooling/root_manifest.py", "--check"]
+        },
+        {
+          "id": "released-packs",
+          "command": ["{python}", "tooling/root_manifest.py", "--check-released"]
+        },
+        {
+          "id": "pack-collisions",
+          "command": ["{python}", "tooling/check_collisions.py", "--github", "--strict"]
+        },
+        {
+          "id": "tooling-tests",
+          "command": ["{python}", "-B", "-m", "unittest", "discover", "-s", "tooling/tests"],
+          "timeout_seconds": 1200
+        }
+      ]
+    }
+  }
+}

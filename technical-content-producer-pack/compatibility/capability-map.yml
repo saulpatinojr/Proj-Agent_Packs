@@ -1,0 +1,107 @@
+{
+  "name": "technical-content-producer",
+  "version": "1.0.0",
+  "primary": "technical-content-producer",
+  "agents": [
+    {
+      "name": "technical-content-producer",
+      "description": "Technical content producer that writes blog posts, editorials, product and service reviews, newsletters and podcast episode transcripts in the author's own voice, plans them on a content workboard, verifies every technical claim against a primary source and prepares each piece for the author's publication.",
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "agent",
+        "web"
+      ],
+      "user_invocable": true,
+      "claude_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash",
+        "Agent",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "gemini_tools": [
+        "read_file",
+        "grep_search",
+        "glob",
+        "write_file",
+        "replace",
+        "run_shell_command"
+      ],
+      "kiro_tools": [
+        "read",
+        "write",
+        "shell",
+        "web",
+        "subagent"
+      ],
+      "note": "tools lists the declared intent as Copilot aliases; claude_tools, gemini_tools and kiro_tools are the translations an installer applies. Gemini CLI receives no agents from APM, so its list applies only to an installer that writes Gemini agents itself. The canonical agent file declares no tools. Web tool names for Gemini CLI were not verified for this pack, so the web intent has no Gemini translation here."
+    },
+    {
+      "name": "technical-content-reviewer",
+      "description": "Independent read-only reviewer that checks a technical content draft's claims against primary sources, its voice against the author's profile, its format against the publication profile, and its safety and disclosure, then returns located findings and a sign-off verdict without editing anything.",
+      "tools": [
+        "read",
+        "search",
+        "web"
+      ],
+      "user_invocable": false,
+      "claude_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "gemini_tools": [
+        "read_file",
+        "grep_search",
+        "glob"
+      ],
+      "kiro_tools": [
+        "read",
+        "web"
+      ],
+      "note": "Read-only by disallowedTools in Claude Code: no file-writing tools, no shell, no delegation, no MCP; web stays for public primary sources. Codex and Kiro agent files carry no tool limit, and Copilot CLI ignores disallowedTools, so outside Claude Code the read-only rule is an instruction. Web tool names for Gemini CLI were not verified for this pack, so the web intent has no Gemini translation here."
+    }
+  ],
+  "skills": [
+    "content-repurposing",
+    "content-strategy-and-workboard",
+    "editorial-quality-gate",
+    "editorials-and-opinion",
+    "independent-content-review",
+    "newsletter-issues",
+    "podcast-transcripts",
+    "product-and-service-reviews",
+    "publication-profile-and-handoff",
+    "source-verification-and-citation",
+    "technical-blog-posts",
+    "visual-and-teaching-elements",
+    "voice-and-author-profile"
+  ],
+  "instructions": [
+    "technical-content-producer-contract",
+    "content-workspace-files"
+  ],
+  "prompts": [
+    "assemble-newsletter.prompt.md",
+    "capture-voice-profile.prompt.md",
+    "clean-podcast-transcript.prompt.md",
+    "draft-blog-post.prompt.md",
+    "plan-content-calendar.prompt.md",
+    "prepare-for-publication.prompt.md",
+    "repurpose-content.prompt.md",
+    "review-draft.prompt.md",
+    "verify-claims.prompt.md",
+    "write-editorial.prompt.md",
+    "write-podcast-episode.prompt.md",
+    "write-product-review.prompt.md"
+  ]
+}

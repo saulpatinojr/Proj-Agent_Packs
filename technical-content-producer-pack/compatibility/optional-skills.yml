@@ -1,0 +1,14 @@
+{
+  "selection": "Load only the skills a task needs. All thirteen ship with the pack; the producer preloads none. Each skill works when installed alone and carries a minimum approval rule for that case.",
+  "preloaded_by_specialists": {
+    "technical-content-reviewer": [
+      "independent-content-review"
+    ]
+  },
+  "optional_specialists": [
+    "technical-content-reviewer"
+  ],
+  "external_tools": "No MCP server, CMS connection, email service, podcast host, image generator or paid model is installed or configured by the pack. Documentation search tools and site validators are used only when the author already has them.",
+  "workspace": "The pack expects one content workspace with a .content-studio/ folder holding the voice profile, publication profile, workboard, ledgers and reviews. The producer creates any that are missing.",
+  "adjacent_packs": "Course and lab design belong to a trainer pack; repository documentation such as runbooks and ADRs belongs to a documentation pack. Route to an explicitly available specialist; never assume one exists."
+}

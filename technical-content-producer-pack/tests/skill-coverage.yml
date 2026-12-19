@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "generated_from": ".apm/skills/*/SKILL.md",
+  "skills": {
+    "content-repurposing": {
+      "description": "Turn one finished, reviewed piece into other formats for the same author, such as a newsletter item, a podcast episode transcript, short social posts, a talk outline or a lab handout, keeping every claim from the source piece's ledger and adapting length, structure and voice to each format without adding unverified material. Use when the author wants to reuse a post in a newsletter, turn it into an episode, write social posts or a talk from it, or get more out of published work.",
+      "activation": "Use when the author wants to reuse a post in a newsletter, turn it into an episode, write social posts or a talk from it, or get more out of published work.",
+      "source": ".apm/skills/content-repurposing/SKILL.md"
+    },
+    "content-strategy-and-workboard": {
+      "description": "Plan an author's technical content as pillars, a calendar and a workboard that tracks every piece from idea to published, with topic scoring, de-duplication against what is already published, cadence that fits the author's time and evidence-based stage changes. Use when choosing what to write next, building or refreshing a content calendar or editorial plan, checking whether a topic was already covered, or reporting where each piece stands.",
+      "activation": "Use when choosing what to write next, building or refreshing a content calendar or editorial plan, checking whether a topic was already covered, or reporting where each piece stands.",
+      "source": ".apm/skills/content-strategy-and-workboard/SKILL.md"
+    },
+    "editorial-quality-gate": {
+      "description": "Run the self-edit and readiness gate on a content draft before review, covering structure and takeaway, the voice check against the author's profile, a scan for phrases and patterns that make writing read as machine-generated, the publication's banned phrases, punctuation rules and limits, readability, link and code checks, and a read-aloud pass. Use when a draft is finished and before it goes to review, when a draft sounds generic or like AI, or when a piece must meet a site's quality score or format rules.",
+      "activation": "Use when a draft is finished and before it goes to review, when a draft sounds generic or like AI, or when a piece must meet a site's quality score or format rules.",
+      "source": ".apm/skills/editorial-quality-gate/SKILL.md"
+    },
+    "editorials-and-opinion": {
+      "description": "Write editorials, opinion pieces and analysis for a technical audience that take a clear position, back it with verified facts and the author's experience, give the strongest opposing view a fair hearing, separate fact from opinion and disclose interests. Use when the author wants to argue a position, react to an industry announcement or trend, write a perspective or column, or explain why a common practice should change.",
+      "activation": "Use when the author wants to argue a position, react to an industry announcement or trend, write a perspective or column, or explain why a common practice should change.",
+      "source": ".apm/skills/editorials-and-opinion/SKILL.md"
+    },
+    "independent-content-review": {
+      "description": "Review a technical content draft as an independent third party, checking each claim against its primary source, code and commands for correctness and safety, voice against the author's profile, format against the publication profile, and integrity, disclosure, privacy and copyright, then return located findings with severities and one sign-off verdict. Use when a draft needs a third-party check or sign-off before publishing, when the author asks for a fact-check or technical review, or when a piece returns from corrections for a second look.",
+      "activation": "Use when a draft needs a third-party check or sign-off before publishing, when the author asks for a fact-check or technical review, or when a piece returns from corrections for a second look.",
+      "source": ".apm/skills/independent-content-review/SKILL.md"
+    },
+    "newsletter-issues": {
+      "description": "Assemble newsletter issues for a technical audience with a lead story, curated links each summarised in the author's own words, the author's new pieces, a teaching tip and a clear close, with a subject line and preview text, plain-text-safe formatting and verified links. Use when the author wants a newsletter issue, a weekly or monthly roundup, a digest of their recent posts, or an email to subscribers drafted.",
+      "activation": "Use when the author wants a newsletter issue, a weekly or monthly roundup, a digest of their recent posts, or an email to subscribers drafted.",
+      "source": ".apm/skills/newsletter-issues/SKILL.md"
+    },
+    "podcast-transcripts": {
+      "description": "Produce podcast episodes as text only, either by writing an episode as a speaker-labelled transcript script for the author and clearly generic co-hosts, or by cleaning a recorded episode's raw transcript into an accurate, readable transcript with speaker labels, timestamps and show notes, without ever inventing what a real person said. Use when the author asks for a podcast episode, episode script, transcript, transcript cleanup, show notes or chapter markers.",
+      "activation": "Use when the author asks for a podcast episode, episode script, transcript, transcript cleanup, show notes or chapter markers.",
+      "source": ".apm/skills/podcast-transcripts/SKILL.md"
+    },
+    "product-and-service-reviews": {
+      "description": "Write honest hands-on reviews of technical products, cloud services, tools, books and courses from evidence the author actually gathered, with a stated method, criteria and scoring, pros and cons, who it suits, current pricing and version from official pages, and full disclosure of any sponsorship, gift, affiliate or employment tie. Use when the author wants to review, rate, compare or recommend a product, service, tool, book, course or certification.",
+      "activation": "Use when the author wants to review, rate, compare or recommend a product, service, tool, book, course or certification.",
+      "source": ".apm/skills/product-and-service-reviews/SKILL.md"
+    },
+    "publication-profile-and-handoff": {
+      "description": "Record how the author's publication formats, limits and gates content in a publication profile, built from the site's own writing guide, templates and code, then package a reviewed piece for it with correct front matter, module grammar, cover brief and readiness checks, and prepare the handoff to the CMS, site admin or repository for the author to publish. Use when content must match a specific site or newsletter format, when a publication profile is missing or out of date, or when a reviewed piece is ready to hand off for publishing or scheduling.",
+      "activation": "Use when content must match a specific site or newsletter format, when a publication profile is missing or out of date, or when a reviewed piece is ready to hand off for publishing or scheduling.",
+      "source": ".apm/skills/publication-profile-and-handoff/SKILL.md"
+    },
+    "source-verification-and-citation": {
+      "description": "Build a claim ledger for a technical piece, verify each claim against a primary source such as official documentation, a specification, source code, release notes or the author's own test output, check versions, preview status and dates, run code snippets where it is safe, and cite sources so readers can check them. Use when a draft makes technical or factual claims, contains code or commands, cites numbers, describes a preview or new feature, or must pass an independent review.",
+      "activation": "Use when a draft makes technical or factual claims, contains code or commands, cites numbers, describes a preview or new feature, or must pass an independent review.",
+      "source": ".apm/skills/source-verification-and-citation/SKILL.md"
+    },
+    "technical-blog-posts": {
+      "description": "Write technical blog posts such as tutorials, how-tos, explainers, comparisons and field notes that teach one clear idea to practitioners, using a chosen layout, a strong hook, runnable code, teaching boxes and a short summary, in the author's voice and the publication's format. Use when the author asks for a blog post, tutorial, how-to, walkthrough, explainer, comparison or lab write-up, or when a workboard item with format blog post is next.",
+      "activation": "Use when the author asks for a blog post, tutorial, how-to, walkthrough, explainer, comparison or lab write-up, or when a workboard item with format blog post is next.",
+      "source": ".apm/skills/technical-blog-posts/SKILL.md"
+    },
+    "visual-and-teaching-elements": {
+      "description": "Add the elements that make technical content teach, such as complete code blocks, Mermaid diagrams, comparison tables, number boards, callouts, \"Did you know\" boxes, step lists, images with alt text and cover image briefs, each chosen because it replaces words and each mapped to the publication's own module format. Use when a draft needs code, a diagram, a table, a callout, a fact box, an image, alt text or a cover image brief, or when a piece reads as a wall of text.",
+      "activation": "Use when a draft needs code, a diagram, a table, a callout, a fact box, an image, alt text or a cover image brief, or when a piece reads as a wall of text.",
+      "source": ".apm/skills/visual-and-teaching-elements/SKILL.md"
+    },
+    "voice-and-author-profile": {
+      "description": "Capture how an author writes and who the author is to the reader, from the author's own samples and words, into a voice profile that drafts and reviews can be checked against; then apply it so content reads like the author and not like a language model. Use when starting content work for an author, when a draft sounds generic or machine-written, when the author corrects tone, or when a reviewer must judge whether a piece matches the author's voice.",
+      "activation": "Use when starting content work for an author, when a draft sounds generic or machine-written, when the author corrects tone, or when a reviewer must judge whether a piece matches the author's voice.",
+      "source": ".apm/skills/voice-and-author-profile/SKILL.md"
+    }
+  }
+}

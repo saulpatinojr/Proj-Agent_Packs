@@ -1,0 +1,19 @@
+# Declared tool permissions per agent (source of truth for vendor-specific generation).
+# APM copies agent frontmatter verbatim and does not translate tool names, so the canonical
+# agents omit `tools`. An intent with no `edit` (and not `inherit`) gets a matching
+# `disallowedTools` line, which Claude Code enforces. Installers that generate vendor files
+# themselves map these intents: read, edit, handoff (writes only its own handoff and evidence files; every other limit stays), shell, web, delegate, todo.
+#
+# technical-content-producer: edit and shell work inside the content workspace (drafts, ledgers, reviews,
+#   profiles, local lint and code checks); web opens public primary sources. Publishing, sending and uploading are
+#   Level 2 in the contract and need the author's yes; written rules are not enforcement, so keep CMS and email
+#   credentials out of the session unless the author is publishing.
+# technical-content-reviewer: read and web only, no shell and no file-writing tools, so its read-only rule is not
+#   contradicted. Web is for opening public primary sources; it searches with a claim's technical terms, never with
+#   draft text, which is a rule it follows, not one the host enforces.
+version: 1
+agents:
+  technical-content-producer:
+    intent: [delegate, edit, read, shell, web]
+  technical-content-reviewer:
+    intent: [read, web]

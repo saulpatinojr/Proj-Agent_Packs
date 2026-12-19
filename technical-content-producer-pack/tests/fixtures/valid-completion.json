@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED_COMPLETE",
+  "summary": "The tagging post is reviewed, signed off and packaged for the author to publish.",
+  "outcome": "Draft packaged with front matter and a handoff note.",
+  "piece": "good-post",
+  "format": "blog post",
+  "audience": "Platform engineers on small teams",
+  "workboard_stage": "ready",
+  "acceptance_criteria": [{"criterion": "One takeaway stated in the first section", "status": "passed"}],
+  "claims": [{"claim": "Example claim", "verdict": "verified", "source": "https://example.com/docs"}],
+  "sources": ["https://example.com/docs"],
+  "checks": [{"name": "draft lint", "method": "content_lint.py lint", "observed": "valid, 0 errors", "status": "passed", "evidence": "lint output"}],
+  "review": {"reviewer": "technical-content-reviewer", "independent": true, "verdict": "SIGN_OFF_WITH_FIXES",
+             "findings": [{"severity": "Low", "resolution": "fixed", "reason": "link text clarified"}]},
+  "approvals": {"next_step_level": "Level 2", "authorized": false},
+  "assumptions": ["The author publishes through the site admin."],
+  "unverified": [],
+  "risks": [],
+  "followups": ["Author publishes from the site admin."]
+}

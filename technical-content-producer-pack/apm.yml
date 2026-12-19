@@ -1,0 +1,14 @@
+name: technical-content-producer
+version: 1.0.0
+description: Technical content producer agent with an independent reviewer for blog posts, editorials, reviews, newsletters and podcast transcripts written in the author's own voice, with verified claims, a content workboard and a publication profile.
+author: saulpatinojr
+license: MIT
+repository: https://github.com/saulpatinojr/Proj-Agent_Packs
+keywords: [content, blogging, editorial, newsletter, podcast, technical-writing, voice, fact-checking]
+targets:
+  - copilot
+  - claude
+  - codex
+  - kiro
+  - gemini
+  - agent-skills

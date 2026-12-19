@@ -45,7 +45,7 @@ Work from the FinOps principles, paraphrased: teams collaborate; business value 
 
 ### Policies
 
-1. One page each: purpose, scope, rule, enforcement point (preventive at creation, detective after the fact), exception process, owner and review date.
+1. One page each: purpose, scope, rule, enforcement point (preventive at creation, detective after the fact), exception process, owner and review date. Record a pilot scope, stop criterion and owner to revert; an authorized team can expand only after an explicit review of results.
 2. A typical library: tagging and allocation, commitment purchase authority and thresholds, budget and spend approval, anomaly response times, non-production schedules, billing data access, marketplace purchases, tool procurement.
 3. Prefer preventive enforcement for high-cost rules, with a legitimate exception path; otherwise people route around the policy.
 4. Keep an exception register with owner, reason and expiry date, and review it quarterly. Track attempted violations as an early signal of where policy and work collide.
@@ -72,6 +72,8 @@ Agree one dataset and many views. Respect ownership: IT asset management owns li
 Shape every output for the place its audience already works: a ticket for engineering, a tab in the finance close workbook, a panel in the team's dashboard, a section in the business review deck. Prepare drafts; publishing or sending them is Level 2.
 
 ## Output
+
+Record the disposition (pilot, adopt, defer or reject), the responsible owner, supporting evidence, effective/review dates and the trigger to stop or reverse. An exception must name a compensating control, approver and expiry. Keep adoption, enforcement and communication as separate actions; a reviewed draft is not active governance.
 
 - A cadence calendar with owners, inputs and agendas, and a decision log format.
 - Policies from `policy-template.md` and an exception register.

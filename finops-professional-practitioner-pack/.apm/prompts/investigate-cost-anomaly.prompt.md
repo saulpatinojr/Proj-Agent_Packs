@@ -12,7 +12,10 @@ What moved, where it was seen, the period, and any change context the user has (
 
 ## Workflow
 
-Apply cost-anomaly-management. Confirm the movement in billing data, rule out data artifacts and one-time purchases, segment to accountability, split usage from rate, check for masking at total level, correlate with change events, classify and quantify the daily exposure. If the pattern looks like misuse, tell the user at once and recommend notifying security. Use finops-data-analyst for the segment queries when helpful.
+1. Use cost-anomaly-management; register source freshness and the affected window. Confirm the movement and rule out missing days, corrections, FX, one-offs and purchase artifacts.
+2. Compare against a seasonal baseline, then segment reductions as well as spikes to expose offsetting changes. Split volume, rate and mix where evidence permits.
+3. Record the observed delta and the proposed cause separately. If the delta is verified but attribution is not, name the targeted check and owner; model continued exposure separately from the observed delta.
+4. Route suspected misuse to the security owner via the user; do not run the incident. Draft owner communication and mitigation options; sending or acting remains gated.
 
 ## Expected output
 

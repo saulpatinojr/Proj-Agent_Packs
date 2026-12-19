@@ -4,11 +4,13 @@ from __future__ import annotations
 import copy
 import json
 import re
+import sqlite3
 import statistics
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 
@@ -108,6 +110,29 @@ class FocusFixtureTests(unittest.TestCase):
     def test_billed_cost_reconciles_per_invoice(self):
         self.assertEqual({"INV-2026-01-A": Decimal("1785.00"), "INV-2026-01-B": Decimal("75.00")}, invoice_totals(self.rows))
 
+    def test_installed_invoice_query_keeps_scope_currency_and_adjustment(self):
+        reference = APM / "skills" / "focus-billing-data-analysis" / "focus-column-reference.md"
+        markdown = reference.read_text(encoding="utf-8")
+        query = markdown.split("Invoice reconciliation:\n", 1)[1].split("```sql\n", 1)[1].split("```", 1)[0]
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("CREATE TABLE focus (BillingAccountId, InvoiceId, BillingCurrency, BilledCost, BillingPeriodStart)")
+            db.executemany(
+                "INSERT INTO focus VALUES (?, ?, ?, ?, ?)",
+                [
+                    ("scope-a", "invoice-1", "USD", 120, "2026-01-01"),
+                    ("scope-a", "invoice-1", "USD", -20, "2026-01-01"),
+                    ("scope-b", "invoice-1", "USD", 30, "2026-01-01"),
+                    ("scope-b", "invoice-1", "EUR", 50, "2026-01-01"),
+                    ("scope-a", "invoice-1", "USD", 99, "2026-02-01"),
+                ],
+            )
+            actual = db.execute(query, {"billing_period_start": "2026-01-01"}).fetchall()
+        self.assertCountEqual(
+            [("scope-a", "invoice-1", "USD", 100), ("scope-b", "invoice-1", "USD", 30),
+             ("scope-b", "invoice-1", "EUR", 50)],
+            actual,
+        )
+
     def test_effective_cost_differs_from_the_invoice_by_amortization(self):
         billed, effective = total(self.rows, "BilledCost"), total(self.rows, "EffectiveCost")
         self.assertEqual(Decimal("1860.00"), billed)
@@ -148,6 +173,12 @@ class CompletionContractTests(unittest.TestCase):
         value = copy.deepcopy(self.valid)
         value["checks"][0]["observed"] = ""
         self.assertTrue(validate_completion(value))
+
+    def test_verified_status_cannot_hide_open_evidence_or_omit_checks(self):
+        self.valid["unverified"] = ["EV-03: independent review unavailable"]
+        self.assertIn("verified claim has unverified items", validate_completion(self.valid))
+        self.valid["checks"] = []
+        self.assertIn("verified claim requires executed, passing checks", validate_completion(self.valid))
 
     def test_impact_must_be_a_low_high_range(self):
         for impact in (500, [900, 100], [True, 5], ["100", "900"]):
@@ -327,8 +358,33 @@ class PackConsistencyTests(unittest.TestCase):
         triggers = load("tests/trigger-cases.yml")
         self.assertEqual(set(names), {s for case in triggers["cases"] for s in case["skills"]})
         prompts = {p.name for p in PROMPTS}
+        self.assertEqual(prompts, {case["prompt"] for case in triggers["cases"]})
+        self.assertEqual(len(triggers["cases"]), len({case["id"] for case in triggers["cases"]}))
         for case in triggers["cases"] + coverage_data["requirements"]:
             self.assertIn(case["prompt"], prompts)
+
+    def test_distinct_explicit_intent_fixtures_bind_to_their_expected_prompts(self):
+        # Assert keyed fixture bindings, not which route a model would select.
+        triggers = load("tests/trigger-cases.yml")
+        bindings = {
+            "spend-narrative": "analyze-cloud-spend",
+            "invoice-mismatch": "reconcile-billing-data",
+            "spend-spike": "investigate-cost-anomaly",
+            "quarterly-forecast": "build-cost-forecast",
+            "architecture-estimate": "estimate-workload-cost",
+            "verify-realized-savings": "review-savings-claim",
+            "legacy-invoice-unique": "reconcile-billing-data",
+            "legacy-invoice-ambiguous": "reconcile-billing-data",
+            "legacy-invoice-console-only": "reconcile-billing-data",
+            "forecast-holdout-pass": "build-cost-forecast",
+            "forecast-holdout-miss": "build-cost-forecast",
+        }
+        cases = triggers["cases"] + triggers["synthetic_acceptance_cases"]
+        self.assertEqual(len(cases), len({case["id"] for case in cases}))
+        by_id = {case["id"]: case for case in cases}
+        for case_id, prompt in bindings.items():
+            with self.subTest(case=case_id):
+                self.assertEqual(f"{prompt}.prompt.md", by_id[case_id]["prompt"])
 
     def test_installed_content_references_only_installed_files(self):
         pattern = re.compile(r"\b(docs|tests|templates|tooling|hooks|examples|compatibility)/[\w.-]+")

@@ -21,6 +21,8 @@ The reference itself cites FinOps Foundation course material (FinOps Certified P
 
 ## Requirement to implementation
 
+The 1.3.0 rebuild uses the Azure architect pack's versioned evidence and exact-input review pattern, and the AWS architect pack's scenario comparison and independently gated actions. It retains FinOps capability ownership and report vocabulary; it excludes provider architecture hierarchies, mutation steps, diagram assets and tools. The primary and both specialists use the installed contract, not these repository documents. No new current provider version or pricing facts are needed by the rebuild.
+
 | Requirement | Where it is implemented |
 |---|---|
 | Mission, users, scope, non-goals | DESCRIPTION.md, the primary agent, DESIGN_DECISIONS.md |
@@ -34,6 +36,7 @@ The reference itself cites FinOps Foundation course material (FinOps Certified P
 | Practice operations and governance | finops-practice-governance and its policy template, the monthly review template |
 | Specialists and least privilege | the two specialist agents, tool-permissions.yml, AGENT_INVENTORY.md, TOOL_PERMISSION_MATRIX.md |
 | Approval, handoff, completion contract | the contract instruction, tests/report-contract.yml, tooling/completion_contract.py, APPROVAL_MATRIX.md, HANDOFF_CONTRACT.md |
+| Revision and claim traceability; bundled changes | the contract instruction, templates/decision-packet.md, templates/handoff.md, examples/bundled-decision-blocked.md and the trigger cases |
 | Data confidentiality and untrusted content | the contract instruction, the billing data instruction, the hook runner, SECURITY_AND_DATA_HANDLING.md |
 | Hooks | hooks/README.md, the helper scripts and the Copilot sample |
 | Evidence and evaluation | tests/, EVALUATION_PLAN.md |

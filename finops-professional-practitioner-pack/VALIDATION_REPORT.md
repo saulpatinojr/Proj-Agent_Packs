@@ -1,8 +1,8 @@
 # VALIDATION_REPORT
 
-Pack: finops-professional-practitioner 1.2.0
+Pack: finops-professional-practitioner 1.3.0
 Standard: agent-pack-prompt v2.3
-Validated: 2026-12-09
+Validated: 2026-12-18
 Status: PASS
 
 Checks: 174  Passed: 174  Failed: 0  Skipped: 0

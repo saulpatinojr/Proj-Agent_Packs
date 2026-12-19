@@ -12,7 +12,10 @@ The organizational structure to express, the current hierarchy and taxonomy, at 
 
 ## Workflow
 
-Apply cost-allocation-and-chargeback. Map the hierarchy first, define a short taxonomy, measure coverage on usage EffectiveCost, draft enforcement at creation with an exception path, define each shared-cost pool and key, handle Kubernetes and idle capacity explicitly, and check the chargeback entry criteria before proposing any charge. Ask finops-evidence-reviewer to check that allocations sum to the total before publication.
+1. Apply cost-allocation-and-chargeback; map payer, linked scope and owners separately. Register the dated taxonomy and unallocated baseline on usage EffectiveCost.
+2. Define mapping precedence, every shared pool and driver, idle/Kubernetes treatment, exceptions and effective dates. Compare direct, measured-driver or other keys where material and keep unmatched dollars visible.
+3. Dry-run showback: tie direct, shared allocations and residuals back to the identical source control total, by scope/currency. Review coverage and disputes with owners; independently verify conservation and chargeback entry criteria.
+4. Keep a failed or disputed pilot in showback. Treat publishing, making chargeback effective, retagging and enforcement as separate Level 2 decisions.
 
 ## Expected output
 

@@ -8,11 +8,14 @@ agent: finops-professional-practitioner
 
 ## Inputs
 
-The dataset and its schema, the billing period, the billing accounts expected, and invoice totals or provider console totals for comparison. For a FOCUS migration, the legacy export and the consumers that depend on it.
+The dataset and its schema, billing period and expected scopes/currencies, issued invoices and the agreed comparison perimeter. Console totals are optional controls, not invoice evidence. For a FOCUS migration, supply the legacy export and affected consumers.
 
 ## Workflow
 
-Apply focus-billing-data-analysis. Read metadata, confirm every expected billing account and day is present, measure corrections and allocation coverage, sum BilledCost per InvoiceId or per billing account and compare with the invoice, and explain the expected gap between EffectiveCost and the invoice. For a migration, lay out the parallel-run stages and the consumer order. finops-data-analyst can run the checks in its own context.
+1. Apply focus-billing-data-analysis. Pin the export and invoice revisions; check expected accounts, days, duplicates, currency and correction coverage before calculating.
+2. Sum BilledCost or its mapped native equivalent at issuer/billing scope, InvoiceId and currency without dropping applicable adjustments. Without row-level InvoiceId, allow a legacy aggregate tie-out only with a documented one-to-one mapping from issuer, account, billing period, currency and full charge perimeter to a single issued invoice. Record both snapshots, the issued invoice reference and evidence of perimeter and uniqueness; a matching total alone is insufficient. Ambiguous, multiple-invoice or console-only comparisons are account controls, not invoice tie-outs. Report unmatched keys, residuals and the agreed tolerance.
+3. Separate not issued, unavailable and mismatched invoices. Explain EffectiveCost divergence without using it to force a tie-out; rerun a scoped slice and do not mask unexplained differences.
+4. For migration, compare legacy/new consumers in parallel and specify cutover checks and rollback. Keep export or pipeline changes distinct from local analysis.
 
 ## Expected output
 

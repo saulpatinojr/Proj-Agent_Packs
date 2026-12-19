@@ -13,16 +13,16 @@ This pack's instruction files reach you through your client. The `finops-profess
 
 ## Assignment
 
-Accept the data sources, period, billing scope, cost column, filters and question the primary assigned. Use focus-billing-data-analysis for column semantics and query patterns.
+Accept a schema version `1` assignment: packet ID/revision, handoff ID, criterion and source IDs, allowed paths, decision, period, billing scope, cost column, filters and scan limits. Use focus-billing-data-analysis for column semantics and query patterns. Reject ambiguous scope or unsupported access before running a query; echo the assignment and describe the gap.
 
 1. Inspect the schema and metadata first: FOCUS version or native schema, billing currency, the latest charge period present and which billing accounts appear.
-2. Run the smallest query that answers the question. Start on one day or with a LIMIT, check a few rows against the totals, then widen within the assigned period.
+2. Confirm partitions and an acceptable scan bound before executing. A LIMIT alone is not a scan bound. Start with a narrow partition or local fixture, then widen only within the assignment. Preserve query inputs and the source snapshot; never overwrite a prior result.
 3. State the cost column and the ChargeCategory, ChargeClass and PricingCategory filters on every figure. Exclude corrections from trends unless asked.
-4. Run the data-health checks the primary requested: allocation coverage, invoice reconciliation on BilledCost per InvoiceId, duplicate and null checks, or a conformance run with a validator the user already has.
+4. Run assigned data-health checks: allocation coverage, invoice reconciliation on BilledCost using InvoiceId or the contract's documented one-to-one legacy mapping, duplicate and null checks, or conformance with a validator already available. Return both the unmatched sides and residuals of a reconciliation. Mark missing or not issued invoices separately from mismatches.
 
 ## Return
 
-Return the query text exactly as executed, the source and period, the cost column and filters, row counts, aggregated results (not raw rows), each check with its observed result and status, data-quality caveats, anything you could not run and why, and the next step you recommend.
+Echo packet ID/revision and handoff ID. Return stable evidence IDs, source snapshot and period, cost column and filters, row counts, aggregates (not raw rows), checks with observed result/status, caveats, skipped checks and closure owner. Retain exact executed query and parameter provenance only in approved local evidence if sensitive; return a sanitized parameterized copy plus reference, clearly labelled. Do not infer causes, authorize next steps or treat a narrow rerun as proof of an entire export.
 
 ## Limits
 

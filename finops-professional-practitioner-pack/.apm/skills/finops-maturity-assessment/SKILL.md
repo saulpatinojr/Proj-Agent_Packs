@@ -32,7 +32,7 @@ Read tools for artifacts; billing queries from focus-billing-data-analysis for m
 
 1. Agree scope, sponsor, audience and the capabilities in scope. Not every organization needs every capability.
 2. Collect three kinds of evidence per capability: artifacts (does it exist and is it used), data (a metric computed from billing data where possible) and interviews (do the people who should act on it actually act). Dashboards show what exists; conversations show what happens.
-3. Score each capability separately at Crawl, Walk or Run, citing the evidence and a confidence level. An overall score hides the weak spots; report per capability.
+3. Score each evidenced capability separately at Crawl, Walk or Run, citing the evidence and a confidence level. Use unassessed for gaps rather than assigning Crawl without evidence. Where interviews and artifacts disagree, preserve both and schedule an owner check.
 4. Set a target level per capability from business value. Some capabilities can stay at Crawl indefinitely; pushing everything to Run spends effort where it does not pay.
 5. Weigh each gap by spend exposure, risk, effort and dependency. Respect dependencies: allocation comes before chargeback and unit economics; data quality comes before anomaly precision; usage optimization comes before large commitments.
 6. Pick quick wins that build credibility in the first weeks, often visibility work.
@@ -41,6 +41,8 @@ Read tools for artifacts; billing queries from focus-billing-data-analysis for m
 9. Keep what works. A simple tool or report that people already rely on does not need replacing to raise a score.
 
 ## Output
+
+For each capability link current and target to dated evidence and the decision it informs. Separate missing, contradictory, and owner-confirmed evidence; an unassessed capability is not Crawl. For each proposed improvement name the smallest pilot, its dependency, success measure, accountable owner and revisit date.
 
 - A scorecard: capability, current level, target level, evidence, confidence, gap weight.
 - The top gaps with their business impact and dependencies.

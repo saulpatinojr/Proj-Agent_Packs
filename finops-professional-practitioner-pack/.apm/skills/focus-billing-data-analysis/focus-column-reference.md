@@ -50,14 +50,14 @@ Capacity reservations (columns from FOCUS 1.1) guarantee availability, not a dis
 
 These use generic SQL. JSON extraction differs by engine: DuckDB `json_extract_string(Tags, '$.team')`, BigQuery `JSON_VALUE(Tags, '$.team')`, Snowflake `PARSE_JSON(Tags):team::string`, Athena or Trino `json_extract_scalar(Tags, '$.team')`.
 
+Run only over a source already restricted to the assigned billing scopes and one currency. Bind and check the actual storage partition limits separately if the displayed date predicates are not partition filters. Confirm column availability and null semantics from the export schema. Register snapshot, date bounds and all omitted filters as unrestricted.
+
 Cost per day by month, to remove the month-length swing:
 
 ```sql
 -- EffectiveCost, regular charges only, last six full months
 SELECT date_trunc('month', ChargePeriodStart) AS month,
-       SUM(EffectiveCost) AS effective_cost,
-       COUNT(DISTINCT CAST(ChargePeriodStart AS DATE)) AS days,
-       SUM(EffectiveCost) / COUNT(DISTINCT CAST(ChargePeriodStart AS DATE)) AS cost_per_day
+       SUM(EffectiveCost) AS effective_cost
 FROM focus
 WHERE ChargePeriodStart >= :start AND ChargePeriodStart < :end
   AND ChargeClass IS NULL
@@ -65,16 +65,20 @@ GROUP BY 1
 ORDER BY 1;
 ```
 
+Divide each total by calendar days in its verified coverage window. A charge-row count or count of distinct charge dates is not the denominator: zero-spend dates may legitimately have no rows, while missing export days need investigation.
+
 Invoice reconciliation:
 
 ```sql
--- BilledCost per invoice; compare with the invoice document to the cent
-SELECT InvoiceId, BillingCurrency, SUM(BilledCost) AS billed_cost
+-- BilledCost, invoice perimeter including applicable corrections
+SELECT BillingAccountId, InvoiceId, BillingCurrency, SUM(BilledCost) AS billed_cost
 FROM focus
 WHERE BillingPeriodStart = :billing_period_start
-GROUP BY 1, 2
-ORDER BY 1;
+GROUP BY 1, 2, 3
+ORDER BY 1, 2, 3;
 ```
+
+Run for one issuer at a time (or add the schema's issuer identifier to the grouping). Match by the same keys and report unmatched keys and residuals. Null or absent invoice IDs are not tied out by this query; evaluate any documented one-to-one legacy mapping separately using the skill's reconciliation rule.
 
 Top movers between two equal windows:
 
@@ -112,6 +116,7 @@ SELECT CommitmentDiscountId, CommitmentDiscountCategory,
        SUM(CASE WHEN CommitmentDiscountStatus = 'Unused' THEN EffectiveCost ELSE 0 END) AS unused_cost
 FROM focus
 WHERE CommitmentDiscountId IS NOT NULL
+  AND ChargePeriodStart >= :start AND ChargePeriodStart < :end
   AND ChargePeriodEnd <= :closed_through
   AND ChargeClass IS NULL
 GROUP BY 1, 2
@@ -124,7 +129,7 @@ Corrections summary, kept apart from trends:
 SELECT BillingPeriodStart, ServiceCategory, SUM(BilledCost) AS correction_amount
 FROM focus
 WHERE ChargeClass = 'Correction'
-  AND BillingPeriodStart >= :start
+  AND BillingPeriodStart >= :start AND BillingPeriodStart < :end
 GROUP BY 1, 2
 ORDER BY 1, 3;
 ```

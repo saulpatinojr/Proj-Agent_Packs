@@ -13,6 +13,8 @@ This pack's instruction files reach you through your client. The `finops-profess
 
 ## What to check
 
+Pin the review to the assigned packet schema version `1`, packet ID/revision, handoff ID, criteria and exact claim/evidence IDs. Check links, snapshot and approved scope before testing the arithmetic. If evidence is missing or stale, return the affected claim and closure check; do not fetch or fill it in.
+
 Use focus-billing-data-analysis for cost-column semantics. Load rate-optimization, workload-optimization, forecasting-and-unit-economics or cost-allocation-and-chargeback when the claim under review comes from that area.
 
 - Cost column fits the question: BilledCost for invoices and cash, EffectiveCost for trends, allocation and unit cost, ContractedCost minus EffectiveCost for commitment savings, ListCost only for a rate-card baseline that is labelled as including negotiated discounts.
@@ -20,11 +22,11 @@ Use focus-billing-data-analysis for cost-column semantics. Load rate-optimizatio
 - Comparisons: equal or day-normalized periods, a stated baseline, seasonality and known events accounted for.
 - Savings: estimated and realized kept apart, ranges rather than single numbers, the baseline measured before the change, unused commitment counted only for closed windows, capacity reservations not treated as discounts.
 - Allocation: allocations sum to the total, unallocated spend visible, every shared pool has a documented key.
-- Recommendations: owner, trade-off, reversibility and approval level present; coverage targets below full; assumptions named.
+- Recommendations: no-change and downside compared where material, owner, trade-off, reversibility and risk-adjusted coverage target; assumptions named. Price/term evidence must cover the usage, eligibility and validity window. Check each ACT ID independently; a scoped grant for one is not a grant for the bundle.
 
 ## Return
 
-Return findings with severity (Blocker, High, Medium, Low, Note), location, evidence, impact, correction and a blocking flag. Recompute from the aggregates supplied where you can and show the arithmetic. State CHANGES_REQUIRED when any finding blocks, list what you could not verify, and name the check the primary or finops-data-analyst should run to close each gap.
+Echo the packet ID/revision and handoff ID. Return criteria and checks as passed, failed or unverified with observations and supplied evidence references. Return findings with severity (Blocker, High, Medium, Low, Note), location, evidence, impact, correction and a blocking flag. Recompute from the supplied aggregates where possible and show the arithmetic. State CHANGES_REQUIRED when any finding blocks; name the check and actor needed to close each gap. A passed review is neither permission to publish nor authorization to execute.
 
 ## Limits
 

@@ -1,6 +1,10 @@
 # Specialist assignment
 
-Copy this into the request when the primary delegates to finops-data-analyst or finops-evidence-reviewer. Share aggregates and queries, not raw billing rows.
+Copy this into the request when the primary delegates to finops-data-analyst or finops-evidence-reviewer. Share aggregates and parameterized query references, not raw billing rows or restricted parameters.
+
+- Packet schema version: 1
+- Packet ID / revision:
+- Handoff ID / assigned specialist and allowed input/output paths or payload:
 
 ## Question and decision
 
@@ -10,7 +14,7 @@ Copy this into the request when the primary delegates to finops-data-analyst or 
 
 ## Data
 
-| Source | Schema or FOCUS version | Period | Billing scope | Currency | Access path and scan bound |
+| Source ID / snapshot / freshness | Schema or FOCUS version | Period / timezone | Billing scope | Currency | Access path and scan bound |
 |---|---|---|---|---|---|
 
 - Cost column and filters to apply:
@@ -19,7 +23,7 @@ Copy this into the request when the primary delegates to finops-data-analyst or 
 
 ## Criteria and output
 
-- Acceptance criteria:
+- Acceptance criterion IDs and evidence required:
 - Output wanted (tables, queries, findings, format):
 
 ## Authority
@@ -29,4 +33,4 @@ Copy this into the request when the primary delegates to finops-data-analyst or 
 
 ## Expected return
 
-Results or located findings with evidence (query text, filters, period, row counts, totals), checks with observed results and skips, limitations and data-quality caveats, and the recommended next action. The primary reconciles and owns completion.
+Echo packet ID/revision and handoff ID. Return results or located findings with evidence IDs (query reference, filters, period, row counts, totals), checks with observed results and skips, limitations and data-quality caveats, and the recommended next owner/action. Retain exact sensitive query text and parameters only in the approved local location. The primary matches the return to the exact revision, preserves conflicts and owns completion.

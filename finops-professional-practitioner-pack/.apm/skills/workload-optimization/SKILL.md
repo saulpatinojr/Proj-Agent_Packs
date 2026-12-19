@@ -31,7 +31,7 @@ Billing queries (focus-billing-data-analysis), provider monitoring and inventory
 
 ## Workflow
 
-1. Build the candidate list from billing (EffectiveCost by ResourceId and ServiceCategory) joined to utilization. Require two independent signals before calling anything idle, for example CPU and network for compute, or traffic and healthy targets for a load balancer.
+1. Build the candidate list from billing (EffectiveCost by scoped ResourceId and ServiceCategory) joined to utilization. Check coverage across business peaks, join cardinality and owner mapping. Require two independent signals before calling anything idle, for example CPU and network for compute, or traffic and healthy targets for a load balancer.
 2. Exempt and label resources that are idle by design: disaster recovery standby, failover targets still referenced in DNS, scheduled scanners, legal holds, subnets that route management traffic through a gateway.
 3. Classify each candidate as obvious, likely or possible, and prioritize by monthly cost times confidence divided by effort and risk.
 4. Apply the pattern rules.
@@ -51,6 +51,8 @@ Billing queries (focus-billing-data-analysis), provider monitoring and inventory
 Maturity guide: at Crawl, a quarterly hunt on the obvious tier with manual owner notification. At Walk, lifecycle policies, tag-driven notice periods and rightsizing at scale with owner sign-off. At Run, continuous detection, automated handling of the obvious tier under an approved policy, and cost checks in design and pull request review.
 
 ## Output
+
+For each material candidate make a staged decision: no change vs pilot vs rollout, with expected and peak demand, failure/recovery effects, SLO and retention limits, owner, reversal threshold and check timing. Distinguish lower usage from lower cash charges when capacity is already committed. Record the baseline and how concurrent changes or demand shifts will be accounted for; until post-change measurement, savings are estimated.
 
 - An optimization inventory: resource, pattern, signals, classification, monthly cost, impact range, owner, trade-off, reversibility, approval level.
 - Execution plans per change with rollback.

@@ -34,11 +34,11 @@ Billing queries from focus-billing-data-analysis; allocation outputs from cost-a
 
 ### Forecast
 
-1. Split the history: committed spend (PricingCategory Committed) is largely known; recurring charges are predictable; usage-based spend carries the volatility; one-time charges are listed separately and kept out of the run rate.
+1. Freeze history and driver snapshots. Separate the known commitment obligation, recurring charges, variable usage and one-offs. Use mutually exclusive components in each scenario: covered usage and the obligation paying for it must not both appear as additive charges.
 2. Model usage-based spend as driver times unit cost wherever a driver exists. Fall back to a time-series baseline only where no driver exists, and label it.
 3. Work in cost per day and multiply by days in each target month.
-4. Build base, upside and downside scenarios with named driver assumptions, and show prediction intervals rather than a single line.
-5. Backtest: hold out the most recent period, forecast it from earlier data and report the error (for example mean absolute percentage error). Agree the acceptable error with Finance; fix the model before shipping if it misses.
+4. Build base, upside and downside scenarios with named driver assumptions. Call them scenarios, not prediction intervals, unless the model and validation support calibrated intervals.
+5. Backtest: agree the metric, window and threshold with Finance before scoring. Hold out the most recent period, use only evidence available at that time and compare error and signed bias with a naive baseline. Avoid percentage errors with zero actuals. A threshold miss is a failed required check: keep that candidate in draft and out of decision use, including budgets, until a corrected model passes a held-out rerun or a separately validated fallback is available. Preserve the failed result and identify which revision or fallback passed. Do not tune on the failed holdout and then present it as unseen.
 6. Layer known events on top and reforecast when a driver changes materially, not only on the calendar.
 7. Explain variance as volume, rate, mix, one-time and calendar effects.
 
@@ -49,7 +49,7 @@ Derive budgets from the forecast at the scope where an owner is accountable, ali
 ### Estimate a workload or migration
 
 1. Write down the reference design with named services, sizes, regions and availability topology.
-2. Price each component by ServiceCategory at low, expected and high usage (for example P10, P50 and P90).
+2. Price each component by ServiceCategory at low, expected and high usage. Use percentile labels only with a calibrated distribution. Include a failure scenario (e.g., failover, reduced demand or prolonged dual run) when it could change the decision.
 3. Price data movement explicitly: internet egress, cross-zone and cross-region transfer, NAT processing, replication, load balancer processing. It is the most commonly missed cost.
 4. Include storage growth and retention, backups, observability ingestion and retention, support plans and licensing.
 5. Show the managed-service premium against a self-managed option, stated in money, and let the owner decide.
@@ -74,15 +74,16 @@ Maturity guide: at Crawl, a spreadsheet driver model and calculator-based estima
 
 ## Output
 
-- Forecast: drivers, assumptions, scenarios, intervals, backtest error, known events, variance explanation.
+- Forecast: drivers, assumptions, scenarios, intervals where calibrated, backtest error, known events, variance explanation.
 - Budget proposal: scope, owner, amount, basis, review date.
-- Estimate: design, P10 to P90 table by ServiceCategory, explicit data-transfer lines, on-demand and effective-rate views, alternatives, sensitivity list.
+- Estimate: design, scenario table by ServiceCategory, explicit data-transfer lines, on-demand and effective-rate views, alternatives, sensitivity list and unpriced drivers.
+- Verification: track data/driver/rate revisions, compare forecast error and bias with a naive baseline on the same held-out window, and name the refresh trigger and owner. If the denominator is missing, zero or changes definition, do not manufacture a comparable unit cost.
 - Unit economics: unit definition, numerator and denominator sources, allocation method, trend with volume.
 - KPI dictionary: definition, formula, source, normalization, owner, target.
 
 ## Validation
 
-- The backtest was executed and its error is reported; an unexecuted backtest is unverified.
+- Record the backtest revision, window, metric, observed error, threshold and result. An unexecuted check or missing threshold is unverified; exceeding the agreed maximum is failed, not merely disclosed. Only a model with a passing check (including an independently tested fallback) can advance to decision use, subject to the remaining gates.
 - Historical totals in the model reconcile to the billing data for the same period.
 - Every output is a range or scenario set, with named assumptions.
 - Unit denominators reconcile to the business system's own totals.

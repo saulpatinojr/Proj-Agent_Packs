@@ -23,7 +23,7 @@ Out of scope here: allocation methodology (cost-allocation-and-chargeback), dete
 - The period, stated as billing period (invoice view) or charge period (consumption view).
 - Each data source: location, schema (FOCUS version or native export), billing scope (billing accounts and sub accounts) and currency.
 - The access path: a local file, or a query tool the user already configured with read-only credentials, and how far a scan may go.
-- Reference totals when available: invoice totals or provider console figures for reconciliation.
+- Reference totals when available: issued invoices for reconciliation; provider console figures only for a separately labelled control comparison.
 
 Discover what the metadata can tell you before asking. Ask only for inputs that change the answer, such as which billing account is in scope.
 
@@ -50,9 +50,9 @@ Read and search tools for files. A shell, when the host grants one, to run query
    - Allocation coverage: the share of EffectiveCost with valid required tags. If a large share is unallocated (many organizations treat a fifth as the warning line), report that first; team-level conclusions on that data are weak.
    - Restatements and late data: providers revise past periods. Note the extract date and compare against an earlier pull when totals shift.
    - Currency: never add amounts in different currencies without a stated exchange rate and date.
-4. Query carefully. Run on one day or with a LIMIT, check a few line items by hand, then widen. Use an inclusive start and exclusive end in UTC. Filter on normalized columns (ServiceCategory, ChargeCategory, ChargeFrequency, PricingCategory) rather than descriptions. Parse Tags as JSON. Join on identifiers and display names.
+4. Query carefully. Confirm actual partition pruning or local input size before scanning (a LIMIT is not a bound). Start on a bounded day, cross-check aggregates, then widen within approved scope. Use an inclusive start and exclusive end and record timezone. Filter on normalized columns (ServiceCategory, ChargeCategory, ChargeFrequency, PricingCategory) rather than descriptions. Parse Tags as JSON. Join on stable identifiers, display names as labels and check join cardinality.
 5. Normalize before comparing. Compare cost per day, not raw monthly totals; February is about ten percent shorter than March. Separate one-time charges (ChargeFrequency One-Time) from recurring and usage-based spend. Use a rolling baseline and account for weekday patterns. Pair cost with volume where volume is known; growth in spend is not the same as waste.
-6. Reconcile. Sum BilledCost per InvoiceId (FOCUS 1.2 and later) or per billing account and period, and compare with the invoice; the match should be exact to the cent. EffectiveCost for a period will not match the invoice because prepaid purchases are amortized; explain the difference instead of forcing it. For multi-provider totals, compare the sum with the sum of the invoices and record the tolerance used.
+6. Reconcile. Sum BilledCost or its validated native equivalent at issuer, billing scope, invoice ID and currency. Compare matching invoice perimeters, including applicable fees, adjustments and taxes. If a legacy export lacks row-level InvoiceId, use an aggregate mapping only when documented evidence proves that the issuer, billing account, billing period, currency and full charge perimeter map one-to-one to a single issued invoice and no other export aggregate maps to that invoice. Record the issued invoice reference, both snapshots and the mapping evidence; equal totals alone do not establish identity. If the mapping is ambiguous, multiple invoices share the perimeter, or only a console total is available, report an account control only. Show unmatched keys on both sides, observed minus expected and an agreed rounding tolerance in currency precision. Explain timing, amortization and adjustments behind any EffectiveCost divergence. Do not net residuals across invoices or currencies.
 7. Write for the audience.
    - Finance: cash and accrual views side by side, reconciliation status, variance against budget or forecast with causes.
    - Engineering: the services, resources and usage changes behind a movement, with unit cost where possible.
@@ -63,6 +63,8 @@ Read and search tools for files. A shell, when the host grants one, to run query
 Maturity guide: at Crawl, one provider's export, a monthly narrative and a manual invoice tie-out are enough. At Walk, a conformed multi-provider dataset with automated reconciliation and freshness checks. At Run, conformance and reconciliation tests gate every load and consumers read only the conformed dataset.
 
 ## Output
+
+Register each headline claim against a source snapshot, cost basis, bounded query, aggregate, row count and narrower rerun or reconciliation check. Record missing days, scopes and currency as separate blockers. Keep a reproducible reference to exact sensitive inputs locally, not in the portable result.
 
 - The answer, with every figure labelled by cost column, filters, period and currency.
 - The queries as executed, or marked as not executed.

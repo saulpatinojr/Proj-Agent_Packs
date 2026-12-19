@@ -12,7 +12,10 @@ The claim or document under review, the figures and queries behind it, the basel
 
 ## Workflow
 
-Delegate to finops-evidence-reviewer with the handoff fields from the `finops-professional-practitioner-contract` instruction, supplying the aggregates and queries rather than raw rows. The reviewer applies focus-billing-data-analysis and the skill matching the claim. When the reviewer names a check that needs data, run it yourself or through finops-data-analyst and return the result for a second pass. If delegation is unavailable, perform the same review and state that it was not independent.
+1. Register the exact claim revision, baseline, post-change window, cost basis and source checks. Separate realized, estimated and avoided costs; test whether another action already claims the same savings.
+2. Have finops-evidence-reviewer apply focus-billing-data-analysis and the matching domain skill to the exact packet revision, with sanitized aggregates, query references and criteria.
+3. Recompute against the day-normalized baseline and known volume/price changes. Without post-change data or credible attribution, do not label a claim realized. Resolve gaps with the primary or finops-data-analyst and resubmit the new revision.
+4. If independence is unavailable, self-check and disclose it; keep the recipient decision gate open. Sending the corrected claim is separate.
 
 ## Expected output
 

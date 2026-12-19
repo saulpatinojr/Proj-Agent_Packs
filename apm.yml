@@ -28,7 +28,7 @@ dependencies:
     - hybridcloudworks/Proj-AgentPacks/cloud-prepress-reviewer-pack#cloud-prepress-reviewer-v2.0.1
     - hybridcloudworks/Proj-AgentPacks/cloudflare-subject-matter-expert-pack#cloudflare-subject-matter-expert-v1.1.0
     - hybridcloudworks/Proj-AgentPacks/docker-senior-engineer-pack#docker-senior-engineer-v1.2.0
-    - hybridcloudworks/Proj-AgentPacks/finops-professional-practitioner-pack#finops-professional-practitioner-v1.2.0
+    - hybridcloudworks/Proj-AgentPacks/finops-professional-practitioner-pack#finops-professional-practitioner-v1.3.0
     - hybridcloudworks/Proj-AgentPacks/github-expert-engineer-pack#github-expert-engineer-v1.2.1
     - hybridcloudworks/Proj-AgentPacks/google-cloud-architect-pack#google-cloud-architect-v1.8.1
     - hybridcloudworks/Proj-AgentPacks/google-cloud-expert-designer-pack#google-cloud-expert-designer-v1.0.2

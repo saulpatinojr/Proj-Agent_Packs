@@ -7,7 +7,7 @@
 | investigate-cost-anomaly.prompt.md | cost-anomaly-management | Anomaly report with drivers, classification, owner, exposure range, draft owner message |
 | design-allocation-model.prompt.md | cost-allocation-and-chargeback | Methodology, taxonomy and enforcement drafts, coverage report, showback draft, chargeback entry criteria |
 | build-cost-forecast.prompt.md | forecasting-and-unit-economics | Forecast with drivers, scenarios, intervals and backtest error; budget proposal |
-| estimate-workload-cost.prompt.md | forecasting-and-unit-economics, workload-optimization | P10 to P90 estimate by service category, alternatives with trade-offs, sensitive assumptions |
+| estimate-workload-cost.prompt.md | forecasting-and-unit-economics, workload-optimization | Scenario estimates by service category, alternatives, downside and unpriced drivers |
 | find-optimization-opportunities.prompt.md | workload-optimization | Optimization inventory, execution plans with rollback, realized-savings tracking plan |
 | plan-commitment-strategy.prompt.md | rate-optimization | Commitment recommendation, portfolio health, approvals required |
 | assess-finops-maturity.prompt.md | finops-maturity-assessment | Scorecard, gaps, quick wins, 90-day plan, 12-month roadmap |

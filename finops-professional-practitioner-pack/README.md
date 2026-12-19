@@ -1,6 +1,6 @@
 # FinOps Professional Practitioner agent pack
 
-Version 1.2.0. Built to agent-pack-prompt v2.3. One user-facing primary agent, two optional specialists, eight skills, three instruction files and eleven prompts for FinOps practice work grounded in FOCUS billing data.
+Version 1.3.0. Built to agent-pack-prompt v2.3. One user-facing primary agent, two optional specialists, eight skills, three instruction files and eleven prompts for FinOps practice work grounded in FOCUS or provider-native billing data.
 
 ## What is in the pack
 
@@ -9,7 +9,7 @@ Version 1.2.0. Built to agent-pack-prompt v2.3. One user-facing primary agent, t
 - `compatibility/`: capability map, compatibility matrix, optional skills, vendor sources, and `tool-permissions.yml` (each agent's intended permissions).
 - `hooks/`: helper scripts and a reviewed Copilot hook sample. Nothing here is installed as a native hook.
 - `examples/`: worked workflows with synthetic figures, a worked completion report and an optional repository-level Copilot review file.
-- `templates/`: completion report guide, specialist handoff form, monthly business review and realized-savings tracker.
+- `templates/`: decision packet, completion report guide, specialist handoff form, monthly business review and realized-savings tracker.
 - `tests/`: unit tests, synthetic fixtures, capability coverage, trigger cases, the report contract and the generated skill coverage.
 - `tooling/`: pack-specific helpers (completion contract validator, FinOps arithmetic, hook runner). Validation and build tooling is shared at the repository root.
 - `AGENT-PACK-README.md` and `VALIDATION_REPORT.md` are produced by the shared build and validation tooling.
@@ -31,6 +31,10 @@ Into the user profile, so the pack works in every repository: use the Code Workf
 Invoke `finops-professional-practitioner` from the client's agent picker and describe the question: a spend summary, an invoice mismatch, an anomaly, a tagging or chargeback design, a forecast or estimate, a waste hunt, a commitment decision, a maturity assessment or a policy. The specialists are not user-invocable; the primary delegates to them. Prompts appear as Copilot prompts, Claude Code commands and Gemini CLI commands.
 
 Point the agent at billing data you already have: a FOCUS export in the workspace, or a query tool configured with read-only credentials. The pack installs no connector.
+
+For a material decision, expect a local packet (brief, evidence register, decision record and completion report). The workflow frames scope, qualifies data, analyzes choices, verifies claims, then records next actions. Missing or stale evidence leaves the affected claim in draft; approval for a resize does not cover a purchase or distribution. See `templates/decision-packet.md` and `examples/bundled-decision-blocked.md`.
+
+1.3.0 preserves invocation names, target list, tool intents and completion JSON and hook interfaces. Existing consumers need no migration; the packet complements the report rather than changing its wire format.
 
 ## Permissions and approvals
 

@@ -1,6 +1,6 @@
 {
   "name": "finops-professional-practitioner",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "primary": "finops-professional-practitioner",
   "agents": [
     {
@@ -74,7 +74,7 @@
       "trigger": "A forecast, budget, variance explanation, workload or migration estimate, unit cost or KPI set is needed.",
       "inputs": "Cost history by pricing category and charge frequency, business drivers, known events, designs and usage profiles.",
       "dependencies": "Billing queries, allocation outputs, official pricing pages read on the date of use.",
-      "output": "Forecast with scenarios and backtest, budget proposal, P10 to P90 estimate, unit-cost model, KPI dictionary.",
+      "output": "Forecast with scenarios and backtest, budget proposal, scenario estimate, unit-cost model, KPI dictionary.",
       "failure": "No history, no driver data, structural break, uncertain pricing, disputed unit.",
       "exclude": "No invented business volumes; publication to Finance systems needs approval.",
       "prompt": "build-cost-forecast.prompt.md"

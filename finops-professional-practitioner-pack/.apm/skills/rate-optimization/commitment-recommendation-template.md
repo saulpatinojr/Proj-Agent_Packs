@@ -6,7 +6,8 @@ One paragraph: what to buy, why now, expected savings range, worst case, approva
 
 ## Baseline evidence
 
-- Window analysed, providers and scopes, cost column and filters.
+- Window analysed, providers and scopes, currency, cost column and filters.
+- Packet/revision and evidence IDs for eligibility, current obligations, official pricing or approved terms, and their validity window.
 - Steady floor per scope and how it was derived.
 - Usage changes planned in the term and their owners.
 
@@ -17,8 +18,10 @@ One paragraph: what to buy, why now, expected savings range, worst case, approva
 
 ## Options
 
-| Option | Coverage of floor | Term | Payment | Flexibility | Commitment savings range (ContractedCost minus EffectiveCost) | Effective savings rate | Break-even utilization | Savings if usage falls by 20 percent | by 40 percent |
-|---|---|---|---|---|---|---|---|---|---|
+| Option (include no buy) | Term and payment | Eligible usage | Expected net change | Peak | Downside | Break-even if supported | Maximum exposure | Exit |
+|---|---|---|---|---|---|---|---|---|
+
+Compare full portfolio costs on equal demand; show cash and amortized timing separately. Include overlap, residual usage and unused commitment once. Show historical covered-usage savings (ContractedCost minus EffectiveCost) separately.
 
 ## Recommended tranche
 
@@ -30,7 +33,7 @@ Flexibility given up, cancellation terms, architecture changes that would strand
 
 ## Approvals required
 
-Approver, threshold, and the exact action the approval covers. Purchasing is a Level 2 action.
+Action ID, approver, target, amount ceiling and currency, term, authorized window, evidence revision and expiry. Purchasing is Level 2; exchanges and publication need separate scope. A missing/stale quote, unavailable independent review or an out-of-scope grant leaves the decision a draft.
 
 ## Monitoring
 

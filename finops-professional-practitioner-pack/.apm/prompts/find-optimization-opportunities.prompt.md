@@ -12,7 +12,10 @@ The billing scope, resource-level billing data for at least 30 days, utilization
 
 ## Workflow
 
-Apply workload-optimization. Join billing and utilization, require two signals per candidate, record exemptions, classify by confidence, prioritize by impact and effort, apply the pattern rules, write each recommendation with owner, range, trade-off, reversibility and approval level, and plan execution with notice, backup and rollback. Route commitment-coupled resources to rate-optimization. Ask finops-evidence-reviewer to check the savings figures before they are reported.
+1. Use workload-optimization to join billing, telemetry and ownership with coverage across peaks; require at least two independent candidate signals. Record exemptions and do not infer idle from missing monitoring.
+2. Compare no change, staged change, peak and rollback/failure against SLO, retention and carbon constraints. For commitment-coupled resources use rate-optimization to distinguish reduced usage from avoided charges.
+3. Rank candidates by net impact, confidence, reversibility and effort. Provide notice, dependency checks, backup or tested recovery and a measurement plan with guardrail metrics.
+4. Review material savings independently. Make each resize, schedule, retag or deletion its own Level 2 action. Measure post-change against a day-normalized baseline before crediting realized savings.
 
 ## Expected output
 

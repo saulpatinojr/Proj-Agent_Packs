@@ -2,6 +2,8 @@
 
 Use the field names in `tests/report-contract.yml`. A machine-readable copy can be saved as `.finops/completion.json` in the workspace, where the optional agentStop hook checks it.
 
+For material work link to the packet revision and stable evidence, criteria, checks and action IDs in the existing fields. No new mandatory JSON fields. A hook pass does not prove invoice accuracy, independence or authority. Put unquantified actions in follow-ups instead of inventing zero-value recommendations.
+
 | Field | What to write |
 |---|---|
 | status | One of VERIFIED_COMPLETE, PREPARED_NOT_VERIFIED, ANALYSIS_ONLY, CHANGES_REQUIRED, BLOCKED_ON_APPROVAL, BLOCKED_ON_DATA |

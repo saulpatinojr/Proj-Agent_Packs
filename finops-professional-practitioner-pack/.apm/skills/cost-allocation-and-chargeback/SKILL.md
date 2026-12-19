@@ -31,7 +31,7 @@ Read tools for billing data and infrastructure code; a shell for queries when av
 
 ## Workflow
 
-1. Build on the hierarchy first. Account, subscription and project boundaries are the most durable allocation signal; map them to owners before relying on tags.
+1. Build on the hierarchy first. Map account, subscription and project identifiers to owners with effective dates before relying on tags. Keep payer and invoice scope separate from ownership, and check for overlapping rules that duplicate rows.
 2. Define a short taxonomy: a handful of mandatory keys (typically owner or team, cost center, environment, application or product) with allowed values and exact spelling. Placeholder values such as `unknown` count as untagged.
 3. Measure coverage as the share of usage EffectiveCost, excluding corrections, carrying valid values for each mandatory key. Trend it weekly by billing account and service category. Use creation events to find owners of untagged resources.
 4. Enforce at creation, not afterwards. Prefer deny over warn for mandatory keys, with an exception path that has an owner and an expiry date. Use inheritance from account or project where the provider supports it. Apply the same rules to non-production, which often carries a large share of spend.
@@ -45,6 +45,8 @@ Read tools for billing data and infrastructure code; a shell for queries when av
 Maturity guide: at Crawl, hierarchy-based showback and a coverage report. At Walk, enforced taxonomy, documented shared-cost keys and soft chargeback. At Run, external allocation mappings, usage-driven keys for shared platforms and chargeback that Finance books without rework.
 
 ## Output
+
+For a material design, register a versioned mapping from source scope to direct owner, shared pool or unallocated residual. Record precedence, effective dates, rounding, disputed exceptions and each driver's source. On the same cost basis, scope and currency, prove both `input = direct + shared pools + unallocated` and `each pool = allocated shares + pool residual`. Retain owners for residuals and make a dispute or failed control a reason to stay in showback, not a reason to force assignment.
 
 - A one-page allocation methodology built from `allocation-methodology-template.md`.
 - The taxonomy with allowed values and the enforcement plan (policy-as-code drafts, not applied).

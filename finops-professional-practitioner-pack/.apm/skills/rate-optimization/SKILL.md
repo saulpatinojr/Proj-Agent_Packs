@@ -37,7 +37,7 @@ Billing queries from focus-billing-data-analysis (commitment utilization and cov
 1. Optimize usage first. Commit to the workload after rightsizing and cleanup, not before; otherwise the commitment locks in waste.
 2. Find the steady floor: the lowest sustained hourly or daily eligible usage over the window, by the scope a commitment would apply to. Separate PricingCategory Dynamic usage, which already runs at a reduced rate.
 3. Review what exists before buying: utilization by commitment for closed windows, coverage, unused amount, and expirations in the next 90 days. Prefer exchange or modification of under-used commitments over new purchases.
-4. Model options: coverage levels below the floor, terms, payment options and flexibility (spend-based or compute-flexible against resource-specific). For each, compute commitment savings as ContractedCost minus EffectiveCost on covered usage, the effective savings rate, the break-even utilization and the downside if eligible usage falls by a fifth or by two fifths.
+4. Model no buy, a staged tranche and alternatives across term, payment and flexibility. For historical covered usage, show ContractedCost minus EffectiveCost. For each forward option, compare total no-buy versus with-buy costs on the same eligible demand, including incremental obligation, residual on-demand, overlap and unused commitment once. Show cash timing separately. Stress reductions and eligibility changes; compute break-even only where the terms and model support it.
 5. Layer from flexible to specific: broad spend-based or compute-flexible commitments for the base, resource-specific ones only for genuinely stable usage. Do not stack two commitments on the same usage. Capacity reservations buy availability, not a discount; decide them separately.
 6. Recommend tranches spread over time rather than one large purchase, with the exact specification (provider, type, scope, term, payment option, hourly or total commitment, region or family), the savings range, the downside and the approvals required.
 7. Monitor weekly: utilization, coverage and expirations. Act before expiry with renewal, exchange or deliberate lapse.
@@ -64,7 +64,7 @@ Maturity guide: at Crawl, one flexible commitment covering a conservative share 
 
 ## Validation
 
-- Savings are computed from ContractedCost and EffectiveCost, not ListCost, and shown as a range.
+- Historical commitment savings use ContractedCost and EffectiveCost, not ListCost. Forward savings are a range from a dated scenario comparison; quotes and eligibility must cover the decision window or the decision stays unverified.
 - Unused commitment is counted only for windows that have closed.
 - The recommended coverage leaves explicit headroom below the steady floor.
 - The downside scenario is shown next to the expected one.

@@ -12,7 +12,10 @@ The spend profile, the artifacts that exist, the people or written answers avail
 
 ## Workflow
 
-Apply finops-maturity-assessment. Collect artifact, data and interview evidence per capability, score each separately with confidence, set targets from business value, weigh gaps by exposure, risk, effort and dependency, pick quick wins, and review draft scores with capability owners. Hand each gap to the skill that covers it.
+1. Use finops-maturity-assessment to agree scope, sponsor, respondents and intended decision; create capability-specific criteria in the Decision Brief.
+2. Record artifact, data and interview evidence separately. Score current capability with confidence; distinguish unassessed from low maturity and preserve contradictory evidence.
+3. Set justified targets; order gaps by exposure, risk, effort and dependency. Compare a minimal 90-day step with broader investment; name owners and outcome measures.
+4. Ask capability owners to confirm the evidence before treating scores as agreed. Route gaps to their skills; keep the roadmap draft if confirmation or distribution authority is missing.
 
 ## Expected output
 

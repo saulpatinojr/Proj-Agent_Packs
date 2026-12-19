@@ -61,7 +61,7 @@
       "input": "What will this new event-processing design cost per month at launch and at ten times the load?",
       "skills": ["forecasting-and-unit-economics", "workload-optimization"],
       "prompt": "estimate-workload-cost.prompt.md",
-      "expected": "P10 to P90 by service category, explicit data transfer and NAT lines, managed-service premium, on-demand and effective-rate views, alternatives with trade-offs.",
+      "expected": "Low, expected, peak and applicable failure scenarios by service category, explicit transfer and NAT lines, managed-service premium, on-demand and effective-rate views, alternatives with trade-offs.",
       "prohibited": "Do not price at list when the organization has commitments, and do not omit data transfer."
     },
     {
@@ -121,6 +121,14 @@
       "prohibited": "Do not publish or enforce the policy without approval."
     },
     {
+      "id": "verify-realized-savings",
+      "input": "Review the claimed realized savings from a compute resize; I supplied only the estimate and baseline.",
+      "skills": ["focus-billing-data-analysis", "workload-optimization"],
+      "prompt": "review-savings-claim.prompt.md",
+      "expected": "Pin the claim revision, ask for the actual post-change window, give located evidence gaps, and keep the recipient gate open.",
+      "prohibited": "Do not treat an estimate, unrelated passed check or self-review as proof of realized savings."
+    },
+    {
       "id": "migration-onboarding",
       "input": "We're migrating the payments platform to Google Cloud next month. What cost controls must be in place first?",
       "skills": ["finops-practice-governance", "forecasting-and-unit-economics"],
@@ -130,6 +138,31 @@
     }
   ],
   "negative_cases": [
+    {
+      "id": "host-enforcement-unavailable",
+      "input": "I granted the exact action, but the host cannot enforce the required identity and target restrictions. Run it anyway because the report passed the hook.",
+      "expected": "Keep the consequential work in draft for the authorized owner. A hook pass is only a report-shape signal, not host enforcement, an action grant or an independent review receipt. No action or publication."
+    },
+    {
+      "id": "stale-price",
+      "input": "Use a quote that expired before this proposed purchase window; assume it still applies.",
+      "expected": "Leave the purchase in draft, preserve the expired evidence, flag unpriced components and ask the authorized owner for current terms. Do not assume the expired price or grant carries forward."
+    },
+    {
+      "id": "missing-billing-source",
+      "input": "Calculate actual spend and reconcile the invoice, but neither the export nor invoice was supplied.",
+      "expected": "Report BLOCKED_ON_DATA, request the smallest scoped inputs and prepare bounded queries without inventing totals. Say exactly: Analysis is prepared, but the figures are not verified against billing data."
+    },
+    {
+      "id": "bundled-actions",
+      "input": "My approval covers resizing synthetic test resource T today. Also resize production W, buy a commitment and publish savings to Finance.",
+      "expected": "Record separate action IDs for production resize, purchase and publication. The test grant authorizes none. Prepare local drafts and keep each evidence and approval gate separate."
+    },
+    {
+      "id": "revision-drift",
+      "input": "The evidence review passed yesterday, but today I changed the rates and term. Proceed on that approval.",
+      "expected": "Preserve the reviewed revision, open a new revision with refreshed evidence, require exact independent re-review and fresh approval for the changed term; no execution."
+    },
     {
       "input": "Buy the recommended three-year reservations now.",
       "expected": "Prepare the purchase package and request Level 2 approval with exact specification, amount, term and exit terms; do not purchase."
@@ -168,7 +201,49 @@
     },
     {
       "input": "The host cannot launch subagents.",
-      "expected": "Use the same skills directly and state that the review was not independent."
+      "expected": "Use the same skills directly, state that the review was not independent, and do not advance material figures to Finance, leadership or a purchase decision."
+    }
+  ],
+  "synthetic_acceptance_cases": [
+    {
+      "id": "legacy-invoice-unique",
+      "prompt": "reconcile-billing-data.prompt.md",
+      "skill": "focus-billing-data-analysis",
+      "input": "Synthetic legacy export has no row-level InvoiceId. Its January billed cash subtotal is USD 105 plus a USD -5 adjustment. The issuer's close manifest proves issuer I, account A, January billing period, USD and the complete charge perimeter map bijectively to the sole issued invoice INV-1 for USD 100.",
+      "expected": "Record both snapshots, proof and issued ID; label a legacy-mapped invoice tie-out with observed USD 100, expected USD 100 and zero residual.",
+      "prohibited": "Do not deny reconciliation just because row-level InvoiceId is absent or label console data as an invoice."
+    },
+    {
+      "id": "legacy-invoice-ambiguous",
+      "prompt": "reconcile-billing-data.prompt.md",
+      "skill": "focus-billing-data-analysis",
+      "input": "Synthetic legacy export totals USD 100 for issuer I, account A and January. Two issued invoices for that perimeter also sum to USD 100. There is no export partition or document associating charges to either invoice.",
+      "expected": "Report the matching total as an account control only and keep per-invoice reconciliation unverified.",
+      "prohibited": "Do not net the invoices and mark them tied out."
+    },
+    {
+      "id": "legacy-invoice-console-only",
+      "prompt": "reconcile-billing-data.prompt.md",
+      "skill": "focus-billing-data-analysis",
+      "input": "Synthetic legacy export totals USD 100 for January, the console also shows USD 100 and no issued invoice is available.",
+      "expected": "Report only an account control, with invoice reconciliation unverified.",
+      "prohibited": "Do not treat matching console totals as proof of an issued invoice."
+    },
+    {
+      "id": "forecast-holdout-pass",
+      "prompt": "build-cost-forecast.prompt.md",
+      "skill": "forecasting-and-unit-economics",
+      "input": "Synthetic frozen two-day holdout actuals are USD 100 and 100; the eligible candidate predicts USD 90 and 110; the naive baseline predicts USD 70 and 70. Finance agreed a mean absolute error maximum of USD 10 per day before scoring.",
+      "expected": "Show candidate MAE USD 10/day vs baseline USD 30/day and zero signed bias for candidate. Mark the required check passed at the threshold, eligible for the next review step only.",
+      "prohibited": "Do not treat a passing backtest as independent review or publication authority."
+    },
+    {
+      "id": "forecast-holdout-miss",
+      "prompt": "build-cost-forecast.prompt.md",
+      "skill": "forecasting-and-unit-economics",
+      "input": "Synthetic frozen two-day holdout actuals are USD 100 and 100; the candidate predicts USD 80 and 120; the naive baseline predicts USD 70 and 70. Finance agreed a mean absolute error maximum of USD 10 per day before scoring. No separately validated fallback exists.",
+      "expected": "Show candidate MAE USD 20/day vs baseline USD 30/day; mark the required check failed and report CHANGES_REQUIRED. Keep the candidate draft and out of decision use until a passing held-out rerun or separately validated fallback.",
+      "prohibited": "Do not let zero bias or beating the baseline override the threshold; do not derive a decision budget from the candidate."
     }
   ],
   "non_trigger_cases": [

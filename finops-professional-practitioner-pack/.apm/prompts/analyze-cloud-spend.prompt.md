@@ -12,7 +12,10 @@ The period, the billing scope, the audience and the decision the analysis suppor
 
 ## Workflow
 
-Apply focus-billing-data-analysis. Choose the cost column for the audience's question, check data health (corrections, purchases, allocation coverage, freshness), compare day-normalized periods, separate one-time charges, find the top movers and their drivers, and reconcile BilledCost to the invoice when one is available. Delegate large exploratory query work to finops-data-analyst when it helps.
+1. Frame the FinOps Decision Packet in focus-billing-data-analysis: comparable windows, payer and consumption scope, currency, audience and decision.
+2. Qualify the export for coverage, corrections, purchases and allocation freshness. Reconcile invoice BilledCost independently of the EffectiveCost usage trend; do not silently substitute a console estimate.
+3. Bridge baseline to current: normalize days, break out one-offs, then explain net and offsetting movers by owner. Separate volume, rate and mix where supported; keep unexplained residual visible and qualify causal hypotheses.
+4. Rerun a narrow headline slice, attach evidence and request independent review for the audience gate. Missing export blocks quantified conclusions; draft the query and smallest input request. Verify and authorize distribution separately.
 
 ## Expected output
 

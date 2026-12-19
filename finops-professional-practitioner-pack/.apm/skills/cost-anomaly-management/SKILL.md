@@ -32,7 +32,7 @@ Billing data queries (focus-billing-data-analysis supplies the patterns); provid
 
 ### Triage a movement
 
-1. Confirm it in the billing data, not only in a dashboard.
+1. Confirm it in the billing data, not only in a dashboard. Pin the extract time, comparable closed or partial window and expected arrival cadence; a missing or partial day is not a spend drop.
 2. Rule out data artifacts: late or restated data, corrections (ChargeClass), one-time purchases (ChargeCategory Purchase, ChargeFrequency One-Time), credits ending, and month length.
 3. Segment to accountability: ServiceCategory by SubAccountId by region by owner tag, then down to ResourceId and SKU.
 4. Split the change into usage (PricingQuantity) and rate (effective unit price). A rate change with flat usage points to pricing, commitment coverage or discounts; a usage change points to workload behaviour.
@@ -59,6 +59,8 @@ Alert on trajectory ("at the current daily run rate this scope exceeds its budge
 Maturity guide: at Crawl, a trajectory alert per major scope and a monthly review. At Walk, segment-level detection on the largest movers with precision tracking. At Run, routing with context bundles, response-time targets and precision targets per segment.
 
 ## Output
+
+For each affected segment show the observed cost, expected cost, delta, baseline window, scope owner and evidence IDs. Include offsetting negatives even when the net total is steady. Give attributed drivers a confidence and corroboration check; keep unexplained deltas visible. A modelled continuing exposure is not incurred cost. A data-delay hypothesis should have a refresh/check time before reclassification.
 
 - Anomaly report: segment, period, observed and expected, direction, size as amount and as score or percentage, drivers that account for the change, classification, owner, daily exposure range, recommended action with its approval level.
 - Detector or alert proposal: segments, baseline, seasonality method, thresholds, floors, owners, channels, backtest results.

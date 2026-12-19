@@ -33,7 +33,7 @@
       "agent": "finops-professional-practitioner",
       "prompt": "build-cost-forecast.prompt.md",
       "framework_capabilities": ["Planning and Estimating", "Forecasting", "Budgeting", "Unit Economics", "KPIs and Benchmarking"],
-      "expected_output": "Driver-based forecast with scenarios, intervals and backtest error; estimates as P10 to P90 by service category with explicit data transfer; unit cost with volume and methodology; KPI dictionary.",
+      "expected_output": "Driver-based forecast with scenarios and backtest against a naive baseline; comparable estimates by service category with explicit data transfer; unit cost with volume and methodology; KPI dictionary.",
       "negative": "Single-number forecast, one-time charges in the run rate, estimate at list price when commitments exist, data transfer omitted, invented business volumes."
     },
     {

@@ -1,0 +1,40 @@
+# Managed by the archify-subject-matter-expert agent. Archify @@ARCHIFY_TAG@@.
+# Compares docs/architecture.json between the pull request's base and head and posts one sticky comment.
+# Report only: fail-on-drift stays 'false' until the repository owner decides to block on drift.
+# Every action is pinned to a full commit SHA; the agent updates the pins when it upgrades Archify.
+name: Architecture diff
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: architecture-diff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@@@CHECKOUT_SHA@@ # @@CHECKOUT_TAG@@
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@@@SETUP_NODE_SHA@@ # @@SETUP_NODE_TAG@@
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - id: archify
+        uses: tt-a1i/archify/integrations/github-action@@@ARCHIFY_SHA@@ # @@ARCHIFY_TAG@@
+        with:
+          diagram-path: docs/architecture.json
+@@ANALYSIS@@
+          fail-on-drift: 'false'
+          github-token: ${{ github.token }}
+      - uses: actions/upload-artifact@@@UPLOAD_ARTIFACT_SHA@@ # @@UPLOAD_ARTIFACT_TAG@@
+        if: always() && steps.archify.outputs.receipt-json != ''
+        with:
+          name: architecture-diff
+          path: .archify-action/
+          include-hidden-files: true

@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETE_VERIFIED",
+  "outcome": "Archify installed.",
+  "acceptance_criteria": [{"id": "doctor", "status": "unverified", "evidence": "doctor not run"}],
+  "archify_release": {"after_tag": "v3.4.0"},
+  "repository_changes": [{"action": "installed", "path": "skills-lock.json", "reason": "install"}],
+  "checks": [{"check": "lock file present", "method": "inspection", "status": "passed", "evidence": "file exists"}],
+  "breaking_changes": [],
+  "independent_review": "none",
+  "unverified": ["doctor"],
+  "remaining_risks": [],
+  "rollback": "revert",
+  "followups": []
+}

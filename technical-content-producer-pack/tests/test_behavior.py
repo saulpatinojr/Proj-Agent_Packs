@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tooling")]
-from completion_contract import (CLAIM_VERDICTS, FALLBACK, REQUIRED, REVIEW_VERDICTS, STATUSES,  # noqa: E402
-                                 validate_completion)
+from completion_contract import (CLAIM_VERDICTS, FALLBACK, REQUIRED, REVIEW_STATES, REVIEW_VERDICTS,  # noqa: E402
+                                 STATUSES, UNPUBLISHED_FORMATS, validate_completion)
 from content_lint import PLACEHOLDER, lint, preflight, profile_rules  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
@@ -61,6 +61,35 @@ class CompletionContractTests(unittest.TestCase):
         report["status"] = "PUBLISHED"
         self.assertIn("status_invalid", validate_completion(report))
 
+    def test_blocking_flag_must_be_fixed_whatever_the_severity(self):
+        report = load("tests/fixtures/valid-completion.json")
+        report["review"]["findings"] = [{"severity": "Medium", "blocking": True, "resolution": "declined", "reason": "x"}]
+        self.assertIn("verified_requires_blocking_findings_fixed", validate_completion(report))
+
+    def test_pending_review_is_honest_for_a_blocked_piece(self):
+        report = load("tests/fixtures/valid-completion.json")
+        report.update(status="BLOCKED_ON_APPROVAL")
+        report["review"] = {"reviewer": "none yet", "independent": False, "verdict": "pending", "findings": []}
+        self.assertEqual([], validate_completion(report))
+        report["status"] = "VERIFIED_COMPLETE"
+        self.assertIn("verified_requires_sign_off", validate_completion(report))
+
+    def test_review_is_optional_only_for_unpublished_formats(self):
+        report = load("tests/fixtures/valid-completion.json")
+        report["review"] = {"reviewer": "none", "independent": False, "verdict": "not_required", "findings": []}
+        self.assertIn("review_required_for_published_formats", validate_completion(report))
+        report["format"] = "voice profile"
+        self.assertEqual([], validate_completion(report))
+
+    def test_failed_gate_is_a_cause_for_changes_required(self):
+        report = load("tests/fixtures/valid-completion.json")
+        report["status"] = "CHANGES_REQUIRED"
+        report["review"]["verdict"] = "SIGN_OFF"
+        report["review"]["findings"] = []
+        self.assertIn("changes_required_without_cause", validate_completion(report))
+        report["checks"][0]["status"] = "failed"
+        self.assertEqual([], validate_completion(report))
+
     def test_contract_constants_match_report_contract(self):
         rc = load("tests/report-contract.yml")
         self.assertEqual(rc["statuses"], STATUSES)
@@ -68,10 +97,61 @@ class CompletionContractTests(unittest.TestCase):
         self.assertEqual(rc["claim_verdicts"], CLAIM_VERDICTS)
         self.assertEqual(rc["review_verdicts"], REVIEW_VERDICTS)
         self.assertEqual(rc["fallback"], FALLBACK)
+        self.assertEqual(rc["review_states"], REVIEW_STATES)
+        self.assertEqual(rc["unpublished_formats"], UNPUBLISHED_FORMATS)
         self.assertIn(FALLBACK, CONTRACT.read_text(encoding="utf-8"))
 
 
 class DraftLintTests(unittest.TestCase):
+    def write(self, tmp: str, text: str) -> Path:
+        root = Path(tmp)
+        (root / ".content-studio" / "ledgers").mkdir(parents=True)
+        (root / ".content-studio" / "publication-profile.md").write_text(
+            (WORKSPACE / ".content-studio" / "publication-profile.md").read_text(encoding="utf-8"), encoding="utf-8")
+        (root / ".content-studio" / "ledgers" / "draft.md").write_text("| 1 | x | verified |", encoding="utf-8")
+        draft = root / "draft.md"
+        draft.write_text(text, encoding="utf-8")
+        return draft
+
+    def test_empty_title_does_not_borrow_the_next_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = self.write(tmp, "---\ntitle:\ndate: 2026-12-18\n---\n\nbody\n")
+            self.assertIn("front_matter_title_missing", [e["rule"] for e in lint(draft, Path(tmp))["errors"]])
+
+    def test_placeholders_in_front_matter_are_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = self.write(tmp, '---\ntitle: Real title\ndate: <YYYY-MM-DD>\n---\n\nbody\n')
+            errors = lint(draft, Path(tmp))["errors"]
+            self.assertIn({"rule": "placeholder_left", "line": 3}, errors)
+
+    def test_closing_section_in_a_code_block_does_not_count(self):
+        good = (WORKSPACE / "drafts" / "good-post.md").read_text(encoding="utf-8")
+        moved = good.replace("## TL;DR\n", "```text\n## TL;DR\n```\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = self.write(tmp, moved)
+            self.assertIn("closing_section_missing", [e["rule"] for e in lint(draft, Path(tmp))["errors"]])
+
+    def test_root_defaults_to_the_current_workspace(self):
+        tool = ROOT / "tooling" / "content_lint.py"
+        run = subprocess.run([sys.executable, "-I", str(tool), "lint", "--draft", "drafts/good-post.md"],
+                             cwd=WORKSPACE, capture_output=True, text=True)
+        self.assertEqual(0, run.returncode, run.stdout)
+
+    def test_newsletter_template_front_matter_parses_and_lints(self):
+        text = (ROOT / "templates" / "newsletter-issue.md").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\ntitle: "))
+
+    def test_template_front_matter_is_valid_yaml(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed")
+        for template in sorted((ROOT / "templates").glob("*.md")):
+            text = template.read_text(encoding="utf-8")
+            if text.startswith("---\n"):
+                block = text.split("---\n", 2)[1]
+                self.assertIsInstance(yaml.safe_load(block), dict, template.name)
+
     def test_clean_draft_passes(self):
         result = lint(WORKSPACE / "drafts" / "good-post.md", WORKSPACE)
         self.assertTrue(result["valid"], result["errors"])

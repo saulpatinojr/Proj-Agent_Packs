@@ -18,7 +18,7 @@ Synthetic example with two jobs.
 - Acceptance criteria: meaning unchanged in a five-passage spot check (passed); unclear audio marked (passed); consent confirmed (unverified)
 - Claims: 2 technical claims by the guest left as spoken; 1 editor's note proposed
 - Checks: spot check against the raw file, 5 of 5 passages unchanged in meaning, passed
-- Review: not yet requested
+- Review: pending (not yet requested)
 - Approvals: publication is Level 2 and needs guest consent first
 - Unverified items: guest consent
 - Risks: client name in the flagged passage; followups: author confirms consent and decides on the passage

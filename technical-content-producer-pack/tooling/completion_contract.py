@@ -20,6 +20,9 @@ CLAIM_VERDICTS = ["verified", "corrected", "opinion", "cut", "unverified"]
 CHECK_FIELDS = ["name", "method", "observed", "status", "evidence"]
 CHECK_STATUSES = ["passed", "failed", "not_run"]
 REVIEW_VERDICTS = ["SIGN_OFF", "SIGN_OFF_WITH_FIXES", "CHANGES_REQUIRED"]
+# A review with no verdict yet, or none needed: profiles, workboards and content plans are not published.
+REVIEW_STATES = ["pending", "not_required"]
+UNPUBLISHED_FORMATS = ["voice profile", "publication profile", "workboard", "content plan"]
 REVIEW_FIELDS = ["reviewer", "independent", "verdict", "findings"]
 SEVERITIES = ["Blocker", "High", "Medium", "Low", "Note"]
 FALLBACK = "The draft is prepared, but these claims are not verified against a primary source."
@@ -49,15 +52,19 @@ def validate_completion(report: object) -> list[str]:
         errors.append("checks_invalid")
         checks = []
     review = report.get("review")
-    if not isinstance(review, dict) or any(f not in review for f in REVIEW_FIELDS) or review.get("verdict") not in REVIEW_VERDICTS:
+    if not isinstance(review, dict) or any(f not in review for f in REVIEW_FIELDS) \
+            or review.get("verdict") not in REVIEW_VERDICTS + REVIEW_STATES:
         errors.append("review_invalid")
         review = {}
+    if review.get("verdict") == "not_required" and report.get("format") not in UNPUBLISHED_FORMATS:
+        errors.append("review_required_for_published_formats")
     findings = review.get("findings") or []
     if not isinstance(findings, list) or any(not isinstance(f, dict) or f.get("severity") not in SEVERITIES
                                              or f.get("resolution") not in ("fixed", "declined", "open") for f in findings):
         errors.append("findings_invalid")
         findings = []
 
+    must_fix = [f for f in findings if f.get("severity") in ("Blocker", "High") or f.get("blocking") is True]
     unverified_claims = [c for c in claims if c.get("verdict") == "unverified"]
     if unverified_claims and FALLBACK not in str(report.get("summary", "")):
         errors.append("fallback_missing")
@@ -68,16 +75,16 @@ def validate_completion(report: object) -> list[str]:
             errors.append("verified_requires_no_unverified_claim")
         if not checks or any(c.get("status") != "passed" for c in checks):
             errors.append("verified_requires_executed_passing_checks")
-        if review.get("verdict") not in ("SIGN_OFF", "SIGN_OFF_WITH_FIXES"):
+        if review.get("verdict") not in ("SIGN_OFF", "SIGN_OFF_WITH_FIXES", "not_required"):
             errors.append("verified_requires_sign_off")
         if any(f.get("resolution") == "open" for f in findings):
             errors.append("verified_requires_findings_resolved")
-        if any(f.get("severity") in ("Blocker", "High") and f.get("resolution") != "fixed" for f in findings):
+        if any(f.get("resolution") != "fixed" for f in must_fix):
             errors.append("verified_requires_blocking_findings_fixed")
         if report.get("unverified"):
             errors.append("verified_requires_empty_unverified")
-    if status == "CHANGES_REQUIRED" and review.get("verdict") == "SIGN_OFF" and not any(
-            f.get("severity") in ("Blocker", "High") for f in findings):
+    failed_gate = any(c.get("status") == "failed" for c in criteria) or any(c.get("status") == "failed" for c in checks)
+    if status == "CHANGES_REQUIRED" and review.get("verdict") == "SIGN_OFF" and not must_fix and not failed_gate:
         errors.append("changes_required_without_cause")
     return errors
 

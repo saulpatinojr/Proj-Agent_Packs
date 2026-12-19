@@ -1,5 +1,5 @@
 ---
-title: <product> review: <the verdict in a few words>
+title: "<product> review: <the verdict in a few words>"
 date: <YYYY-MM-DD>
 ---
 

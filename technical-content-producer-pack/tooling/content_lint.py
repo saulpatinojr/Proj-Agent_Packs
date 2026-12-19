@@ -81,10 +81,13 @@ def lint(draft: Path, root: Path | None) -> dict[str, object]:
             prose.append((number, line))
     if not front:
         errors.append({"rule": "front_matter_missing", "line": 1})
-    elif not re.search(r"^title:\s*\S", front, re.M):
+    elif not re.search(r"^title:[ \t]*\S", front, re.M):
         errors.append({"rule": "front_matter_title_missing", "line": 1})
     words = sum(len(re.findall(r"[A-Za-z0-9][\w'-]*", line)) for _, line in prose)
     headings = sum(1 for _, line in prose if re.match(r"^#{2,4}\s+\S", line))
+    for number, line in enumerate(front.splitlines(), start=2):
+        if PLACEHOLDER.search(line):
+            errors.append({"rule": "placeholder_left", "line": number})
     for number, line in prose:
         lowered = line.lower()
         if PLACEHOLDER.search(line):
@@ -92,7 +95,7 @@ def lint(draft: Path, root: Path | None) -> dict[str, object]:
         for tell in TELLS:
             if tell in lowered:
                 warnings.append({"rule": f"machine_tell:{tell}", "line": number})
-    root = root or draft.parent
+    root = root or Path.cwd()  # the content workspace, as for preflight and the hook wrappers
     profile = read_text(root / STUDIO / "publication-profile.md")
     rules = profile_rules(profile) if profile else {}
     if rules:
@@ -108,7 +111,8 @@ def lint(draft: Path, root: Path | None) -> dict[str, object]:
         if headings < int(rules["min_headings"]):  # type: ignore[arg-type]
             errors.append({"rule": f"under_min_headings:{headings}<{rules['min_headings']}", "line": 0})
         closing = str(rules["closing"])
-        if closing and closing not in body:
+        normalized = " ".join(closing.split()).lower()
+        if closing and not any(" ".join(line.split()).lower() == normalized for _, line in prose):
             errors.append({"rule": "closing_section_missing", "line": 0})
     else:
         warnings.append({"rule": "publication_profile_missing", "line": 0})

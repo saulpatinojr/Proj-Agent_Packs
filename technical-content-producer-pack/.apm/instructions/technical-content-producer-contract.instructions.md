@@ -52,7 +52,8 @@ Cover each of: outcome, piece, format, audience, workboard stage, acceptance cri
 
 - Claims lists each claim's verdict: verified, corrected, opinion, cut or unverified.
 - Each check records name, method, observed result, status and evidence.
-- Review records the reviewer, whether it was independent, the verdict and each finding as fixed or declined.
+- Review records the reviewer, whether it was independent, the verdict and each finding as fixed or declined. Before a review exists the verdict is pending. A voice profile, publication profile, workboard or content plan is never published, so its review is not required; every published format needs one.
+- A finding must be fixed before completion when its severity is Blocker or High or its blocking flag is set.
 - Approvals names the approval level of the next step and whether authority exists for it.
 
-VERIFIED_COMPLETE requires every acceptance criterion passed, every claim verified, corrected, opinion or cut, at least one executed check, every check passed and a SIGN_OFF or SIGN_OFF_WITH_FIXES with the fixes applied. When a claim cannot be checked against a source, say exactly: "The draft is prepared, but these claims are not verified against a primary source." Never describe an unexecuted check as passed or a draft as published.
+VERIFIED_COMPLETE requires every acceptance criterion passed, every claim verified, corrected, opinion or cut, at least one executed check, every check passed and a SIGN_OFF or SIGN_OFF_WITH_FIXES with the fixes applied (or, for an unpublished profile or plan, a review recorded as not required). CHANGES_REQUIRED fits a blocking finding, a failed acceptance criterion or a failed check, such as a site gate. When a claim cannot be checked against a source, say exactly: "The draft is prepared, but these claims are not verified against a primary source." Never describe an unexecuted check as passed or a draft as published.

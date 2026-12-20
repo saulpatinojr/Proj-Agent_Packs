@@ -1,0 +1,13 @@
+{
+  "selection": "Load only the skills a task needs. All four ship with the pack; none is preloaded.",
+  "standalone": "Each skill states its own approval rules and verification steps, and carries its own script, so that it works when installed without the agents or the contract instruction.",
+  "optional_specialists": [
+    "drift-guardian-upgrade-reviewer"
+  ],
+  "external_tools": "The pack installs nothing by itself. The skills run npx (the skills CLI), node (the diagram toolkit's own CLI), git and python3 in the target repository when the agent follows them.",
+  "common_combinations": [
+    "diagram-toolkit-installation then diagram-toolkit-ci-drift-guard for a first install on GitHub",
+    "diagram-toolkit-release-maintenance with diagram-toolkit-installation and diagram-toolkit-ci-drift-guard for an upgrade",
+    "diagram-toolkit-troubleshooting before diagram-toolkit-release-maintenance when the release check reports inconsistent"
+  ]
+}

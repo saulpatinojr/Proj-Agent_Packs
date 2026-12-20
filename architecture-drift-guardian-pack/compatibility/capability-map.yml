@@ -1,0 +1,30 @@
+{
+  "name": "architecture-drift-guardian",
+  "version": "1.0.0",
+  "primary": "architecture-drift-guardian",
+  "agents": [
+    {
+      "name": "architecture-drift-guardian",
+      "tools": ["read", "search", "edit", "execute", "agent", "web"],
+      "user_invocable": true,
+      "claude_tools": ["Read", "Grep", "Glob", "Edit", "Write", "Bash", "Agent", "WebFetch"],
+      "kiro_tools": ["read", "write", "shell", "subagent", "web"],
+      "note": "tools lists the declared intent as Copilot aliases; claude_tools and kiro_tools are the translations an installer applies. The canonical agent file declares no tools."
+    },
+    {
+      "name": "drift-guardian-upgrade-reviewer",
+      "tools": ["read", "search", "execute", "web"],
+      "user_invocable": false,
+      "claude_tools": ["Read", "Grep", "Glob", "Bash", "WebFetch"],
+      "kiro_tools": ["read", "shell", "web"],
+      "note": "Read-only by intent; the shell is limited by the agent's own rule, not by the tools."
+    }
+  ],
+  "capabilities": [
+    {"id": "detect", "skill": "diagram-toolkit-installation", "script": "toolkit_state.py", "description": "Repository facts, install state, conflicts, languages, pins and the newest stable tag."},
+    {"id": "install", "skill": "diagram-toolkit-installation", "description": "Pinned project install for three agents, restore from the lock file, doctor verification, context-file record."},
+    {"id": "ci", "skill": "diagram-toolkit-ci-drift-guard", "script": "write_drift_guard.py", "description": "Baseline Architecture JSON and a report-only, SHA-pinned the upstream diff action workflow."},
+    {"id": "upgrade", "skill": "diagram-toolkit-release-maintenance", "script": "toolkit_release_check.py", "description": "Release detection, changelog and diff review, one-step upgrade, pin move, revalidation."},
+    {"id": "repair", "skill": "diagram-toolkit-troubleshooting", "description": "Layered diagnosis and fixes that return the repository to the prescribed setup."}
+  ]
+}

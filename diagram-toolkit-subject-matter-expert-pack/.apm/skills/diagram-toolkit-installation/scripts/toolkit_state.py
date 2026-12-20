@@ -16,9 +16,11 @@ import re
 import shutil
 import subprocess  # nosec B404 - fixed argument lists, no shell
 import sys
+import urllib.request
 from pathlib import Path
 
 UPSTREAM_URL = "https://github.com/tt-a1i/archify"
+STABLE_MANIFEST = "https://raw.githubusercontent.com/tt-a1i/archify/main/docs/skill-updates/archify/stable.json"
 SKILLS = ("archify", "archify-pr")
 AGENT_ROOTS = (".claude/skills", ".agents/skills")
 WORKFLOW = ".github/workflows/architecture-diff.yml"
@@ -60,20 +62,44 @@ def stable_tags(ls_remote: str) -> list[str]:
     return sorted(set(tags), key=lambda t: tuple(int(x) for x in STABLE_TAG.match(t).groups()))  # type: ignore[union-attr]
 
 
-def latest_release() -> dict[str, str | None]:
+def read_manifest(url: str = STABLE_MANIFEST) -> dict | None:
+    """The upstream stable-channel manifest, or None when it cannot be read or has the wrong shape."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as response:  # nosec B310 - fixed https URL
+            data = json.loads(response.read(200_000).decode("utf-8"))
+    except (OSError, ValueError):
+        return None
+    ref = (data.get("source") or {}).get("ref") if isinstance(data, dict) else None
+    if not isinstance(ref, str) or not STABLE_TAG.match(ref) or data.get("channel") != "stable":
+        return None
+    return data
+
+
+def tag_commit(tag: str) -> str | None:
+    code, peeled = run(["git", "ls-remote", UPSTREAM_URL, f"refs/tags/{tag}^{{}}"], timeout=90)
+    if code == 0 and peeled:
+        return peeled.split()[0]
+    code, plain = run(["git", "ls-remote", UPSTREAM_URL, f"refs/tags/{tag}"], timeout=90)
+    return plain.split()[0] if code == 0 and plain else None
+
+
+def latest_release(manifest: dict | None = None, use_network: bool = True) -> dict[str, str | None]:
+    """The release to install: the manifest's tag when it exists on GitHub, else the newest stable tag."""
+    manifest = manifest if manifest is not None else (read_manifest() if use_network else None)
+    if manifest:
+        tag = manifest["source"]["ref"]
+        commit = tag_commit(tag) if use_network else None
+        if commit or not use_network:
+            return {"tag": tag, "commit": commit, "source": "stable-manifest", "severity": manifest.get("severity"),
+                    "summary": manifest.get("summary"), "release_notes": manifest.get("releaseNotes"), "error": None}
     code, out = run(["git", "ls-remote", "--tags", "--refs", UPSTREAM_URL, "v*"], timeout=90)
     if code != 0:
-        return {"tag": None, "commit": None, "error": "git ls-remote failed"}
+        return {"tag": None, "commit": None, "source": None, "error": "git ls-remote failed"}
     tags = stable_tags(out)
     if not tags:
-        return {"tag": None, "commit": None, "error": "no stable tag found"}
-    tag = tags[-1]
-    code, peeled = run(["git", "ls-remote", UPSTREAM_URL, f"refs/tags/{tag}^{{}}"], timeout=90)
-    commit = peeled.split()[0] if code == 0 and peeled else None
-    if not commit:
-        code, plain = run(["git", "ls-remote", UPSTREAM_URL, f"refs/tags/{tag}"], timeout=90)
-        commit = plain.split()[0] if code == 0 and plain else None
-    return {"tag": tag, "commit": commit, "error": None}
+        return {"tag": None, "commit": None, "source": None, "error": "no stable tag found"}
+    return {"tag": tags[-1], "commit": tag_commit(tags[-1]), "source": "newest-tag",
+            "error": "stable manifest unreadable; used the newest stable tag"}
 
 
 def node_facts() -> dict[str, object]:

@@ -2,8 +2,9 @@
 """Compare a repository's installed diagram toolkit with the newest stable release, as JSON. Changes nothing.
 
 Reads skills-lock.json, both copies of the core skill's skill-release.json and the upstream diff action pin in
-.github/workflows/architecture-diff.yml. Looks up the newest stable vX.Y.Z tag with
-`git ls-remote` (no API token) unless --latest-tag and --latest-commit are given.
+.github/workflows/architecture-diff.yml. Takes the latest release from the
+upstream stable-channel manifest and confirms its tag with `git ls-remote` (no API token), falling back to
+the newest stable vX.Y.Z tag when the manifest cannot be read, unless --latest-tag and --latest-commit are given.
 
 Usage: python3 toolkit_release_check.py [--repo PATH] [--latest-tag vX.Y.Z --latest-commit SHA]
 Status values: current, update_available, not_installed, inconsistent, unknown_latest.
@@ -16,9 +17,11 @@ import json
 import re
 import subprocess  # nosec B404 - fixed argument lists, no shell
 import sys
+import urllib.request
 from pathlib import Path
 
 UPSTREAM_URL = "https://github.com/tt-a1i/archify"
+STABLE_MANIFEST = "https://raw.githubusercontent.com/tt-a1i/archify/main/docs/skill-updates/archify/stable.json"
 STABLE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 COPIES = (".claude/skills/archify", ".agents/skills/archify")
 WORKFLOW = ".github/workflows/architecture-diff.yml"
@@ -38,14 +41,36 @@ def git_ls_remote(*args: str) -> str:
     return proc.stdout if proc.returncode == 0 else ""
 
 
-def latest_from_github() -> tuple[str | None, str | None]:
+def read_manifest(url: str = STABLE_MANIFEST) -> dict:
+    """The upstream stable-channel manifest, or {} when it cannot be read or has the wrong shape."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as response:  # nosec B310 - fixed https URL
+            data = json.loads(response.read(200_000).decode("utf-8"))
+    except (OSError, ValueError):
+        return {}
+    ref = (data.get("source") or {}).get("ref") if isinstance(data, dict) else None
+    return data if isinstance(ref, str) and STABLE_TAG.match(ref) and data.get("channel") == "stable" else {}
+
+
+def tag_commit(tag: str) -> str | None:
+    found = git_ls_remote(UPSTREAM_URL, f"refs/tags/{tag}^{{}}").split() or git_ls_remote(UPSTREAM_URL, f"refs/tags/{tag}").split()
+    return found[0] if found else None
+
+
+def latest_from_github() -> tuple[str | None, str | None, dict]:
+    """The promoted stable release from the manifest, confirmed on GitHub; else the newest stable tag."""
+    manifest = read_manifest()
+    if manifest:
+        tag = manifest["source"]["ref"]
+        commit = tag_commit(tag)
+        if commit:
+            return tag, commit, {"source": "stable-manifest", "severity": manifest.get("severity"),
+                                 "summary": manifest.get("summary"), "release_notes": manifest.get("releaseNotes")}
     names = {line.split("refs/tags/")[-1].strip() for line in git_ls_remote("--tags", "--refs", UPSTREAM_URL, "v*").splitlines()}
     stable = sorted((n for n in names if STABLE_TAG.match(n)), key=key)
     if not stable:
-        return None, None
-    tag = stable[-1]
-    peeled = git_ls_remote(UPSTREAM_URL, f"refs/tags/{tag}^{{}}").split() or git_ls_remote(UPSTREAM_URL, f"refs/tags/{tag}").split()
-    return tag, (peeled[0] if peeled else None)
+        return None, None, {"source": None}
+    return stable[-1], tag_commit(stable[-1]), {"source": "newest-tag"}
 
 
 def read_json(path: Path) -> dict:
@@ -56,7 +81,8 @@ def read_json(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def assess(repo: Path, latest_tag: str | None, latest_commit: str | None) -> dict[str, object]:
+def assess(repo: Path, latest_tag: str | None, latest_commit: str | None,
+           channel: dict | None = None) -> dict[str, object]:
     lock = read_json(repo / "skills-lock.json").get("skills", {})
     entries = {name: lock.get(name, {}) for name in ("archify", "archify-pr")}
     refs = {name: entry.get("ref") for name, entry in entries.items()}
@@ -93,7 +119,7 @@ def assess(repo: Path, latest_tag: str | None, latest_commit: str | None) -> dic
     return {
         "status": status,
         "installed": {"tag": installed_tag, "commit": commits.get("archify"), "skill_versions": versions},
-        "latest": {"tag": latest_tag, "commit": latest_commit},
+        "latest": {"tag": latest_tag, "commit": latest_commit, **(channel or {})},
         "drift_guard": {"present": workflow.is_file(), "toolkit_sha": pin.group(1) if pin else None,
                         "toolkit_tag": pin.group(2) if pin else None},
         "problems": problems,
@@ -114,10 +140,10 @@ def main(argv: list[str]) -> int:
         if not STABLE_TAG.match(args.latest_tag):
             print(json.dumps({"error": "--latest-tag must be a stable tag such as v3.4.0"}))
             return 2
-        latest_tag, latest_commit = args.latest_tag, args.latest_commit
+        latest_tag, latest_commit, channel = args.latest_tag, args.latest_commit, {"source": "argument"}
     else:
-        latest_tag, latest_commit = latest_from_github()
-    report = assess(repo, latest_tag, latest_commit)
+        latest_tag, latest_commit, channel = latest_from_github()
+    report = assess(repo, latest_tag, latest_commit, channel)
     print(json.dumps(report, indent=2))
     return 0 if report["status"] in ("current", "update_available") else 1
 

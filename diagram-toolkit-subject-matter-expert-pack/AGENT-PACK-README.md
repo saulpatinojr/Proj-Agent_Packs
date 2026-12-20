@@ -41,6 +41,7 @@ Every file in this pack, with its purpose and location. Contents are in the file
 | SKILL_INVENTORY.md | Pack contract or inventory | docs/SKILL_INVENTORY.md |
 | SOURCE_TRACEABILITY.md | Pack contract or inventory | docs/SOURCE_TRACEABILITY.md |
 | TOOL_PERMISSION_MATRIX.md | Pack contract or inventory | docs/TOOL_PERMISSION_MATRIX.md |
+| UPSTREAM_COVERAGE.md | Pack contract or inventory | docs/UPSTREAM_COVERAGE.md |
 | drift-guard-workflow.md | Worked example | examples/drift-guard-workflow.md |
 | final-completion-report.md | Worked example | examples/final-completion-report.md |
 | install-workflow.md | Worked example | examples/install-workflow.md |

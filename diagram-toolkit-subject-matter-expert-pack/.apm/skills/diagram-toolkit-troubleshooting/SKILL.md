@@ -37,6 +37,9 @@ Name the failing layer before changing anything: runtime (Node, npx), network, t
 | `problems` says the two skills come from different commits or tags | The two skills installed separately | Reinstall both together with the one install command and the newer of the two tags. |
 | `problems` says the workflow pin names another release | The skills were upgraded without the workflow, or the reverse | Rerun `write_drift_guard.py` with the tag from `skills-lock.json`. |
 | An agent does not offer the diagram toolkit | It was started before the install, or it reads another folder | Restart the agent session in the repository root. Claude Code reads `.claude/skills/`; the skills CLI places the Codex and Copilot copies in `.agents/skills/`. Confirm with `npx -y skills@latest list --json`. |
+| `skills update` reports everything up to date although a newer release is stable | The install is pinned to a tag, which `skills update` never moves | Upgrade with the diagram-toolkit-release-maintenance skill, which reinstalls at the new tag. |
+| The `--list` check reports other than the two expected skills | The release changed its packaging, or the wrong source was used | Stop. Do not install; report the listing. |
+| `latest.source` is `newest-tag` | The stable-channel manifest could not be read | Usable, but say in the report that the release was not confirmed by the maintainers' stable channel. |
 | A delivered diagram shows an "update available" notice | The diagram toolkit's own update check found a newer release | Run the diagram-toolkit-release-maintenance skill. The notice never installs anything. |
 | `drift-status` is `error`, or the action cannot find the base commit | Shallow checkout | The workflow must keep `fetch-depth: 0`; rewrite it with `write_drift_guard.py`. |
 | The action fails on Node | The action needs Node 20 or 22 | Keep `node-version: 22` in the workflow. |

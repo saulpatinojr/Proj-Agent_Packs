@@ -7,6 +7,9 @@
 | Claude Code copy in `.claude/skills/`, Codex and Copilot copy in `.agents/skills/` | skills CLI output | Same scratch install |
 | `--gitignore` writes a managed block for the four folders | skills CLI 1.11.0 | Same scratch install |
 | `skills install --frozen-lockfile` restores; it rejects `--yes` | skills CLI 1.11.0 | Ran both forms |
+| The stable-channel manifest names the promoted release, with severity and summary | `docs/skill-updates/<skill>/stable.json` on the upstream default branch | Read it over HTTPS from GitHub on 2026-12-20: version 3.4.0, ref v3.4.0, severity normal |
+| `skills update` never moves a tag-pinned install | skills CLI 1.11.0 behaviour | Pinned v3.3.5 while v3.4.0 was stable; `update -p -y` reported all skills up to date and left the lock at v3.3.5 |
+| `--list --full-depth` on the tag URL lists exactly the two skills | skills CLI 1.11.0 | Ran it against v3.4.0 |
 | Re-running `add` with a newer tag overwrites both copies and updates the lock | skills CLI 1.11.0 | Upgraded v3.3.5 to v3.4.0 in a scratch repository |
 | `doctor` reports ready on its last line and exits 0; Node 18 or later | The core skill's CLI at v3.4.0 | Ran on both copies |
 | `validate architecture <file> --json` prints `"ok": true` | The diagram toolkit CLI help and run | Ran on the diagram toolkit's own example |

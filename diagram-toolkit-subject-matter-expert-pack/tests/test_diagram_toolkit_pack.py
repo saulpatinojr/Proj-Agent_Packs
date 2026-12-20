@@ -59,6 +59,25 @@ class StableTags(unittest.TestCase):
         self.assertEqual(guard.newest_stable(output), "v3.10.0")
 
 
+class StableChannel(unittest.TestCase):
+    MANIFEST = {"schemaVersion": 1, "channel": "stable", "version": "3.4.0", "severity": "normal",
+                "summary": "s", "releaseNotes": "https://example.invalid/notes", "source": {"ref": "v3.4.0"}}
+
+    def test_manifest_release_is_preferred(self):
+        found = state.latest_release(manifest=self.MANIFEST, use_network=False)
+        self.assertEqual(found["tag"], "v3.4.0")
+        self.assertEqual(found["source"], "stable-manifest")
+        self.assertEqual(found["severity"], "normal")
+
+    def test_channel_details_reach_the_release_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_installed(root, version="3.3.5", tag="v3.3.5")
+            report = release.assess(root, "v3.4.0", TAG_COMMIT, {"source": "stable-manifest", "severity": "high"})
+            self.assertEqual(report["status"], "update_available")
+            self.assertEqual(report["latest"]["severity"], "high")
+
+
 class InstallState(unittest.TestCase):
     def test_not_installed(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -24,7 +24,7 @@ There is one installation path. Do not offer alternatives; if a step cannot run,
 | Decision | Fixed value | Why |
 |---|---|---|
 | Source | `https://github.com/tt-a1i/archify/tree/<tag>` | The canonical repository; a tag pins the exact release and is recorded in the lock file. |
-| Release | Newest stable `vX.Y.Z` tag | `main` runs ahead of releases; candidates are not stable. |
+| Release | The tag the upstream stable-channel manifest promotes (`latest.tag`, `latest.source` `stable-manifest`) | The maintainers' own stable channel; `main` runs ahead of releases and candidates are not stable. The state report falls back to the newest stable tag only when the manifest cannot be read, and says so. |
 | Scope | Project (no `--global`) | The repository, not one laptop, owns the version. |
 | Agents | `claude-code`, `codex`, `github-copilot` | Claude Code reads `.claude/skills/`; Codex and Copilot share `.agents/skills/`. |
 | Mode | `--copy` | Real files, so the skills work without the CLI's cache. |
@@ -39,27 +39,34 @@ There is one installation path. Do not offer alternatives; if a step cannot run,
    - `node.npx` false or `latest.tag` null: stop and go to diagram-toolkit-troubleshooting.
    - `install_state` `conflict`: a folder for either skill exists that `skills-lock.json` does not manage. Stop, list the folders, preserve them, and ask the user (BLOCKED_ON_HUMAN_DECISION). Never delete or overwrite them.
    - `install_state` `installed`: the diagram toolkit is already here; switch to diagram-toolkit-release-maintenance.
-   - `install_state` `restore_needed`: run step 4 only, then step 5.
+   - `install_state` `restore_needed`: run step 5 only, then step 6.
    - `git.dirty` true: ask the user to commit or stash first, so the install is a clean, reviewable change.
 2. **Branch.** Create `chore/diagram-toolkit-<tag>` from the default branch.
-3. **Install.** Tell the user the command downloads third-party skill files that will run with full agent permissions, then run, with `<tag>` from `latest.tag`:
+3. **Confirm the package.** As the upstream install brief requires, list the release before installing it:
+
+   ```bash
+   npx -y skills@latest add https://github.com/tt-a1i/archify/tree/<tag> --list --full-depth --no-telemetry
+   ```
+
+   Continue only when it reports exactly two skills, the core skill and the pull request skill (`--skill` names in the next step). Anything else: stop and report it.
+4. **Install.** Tell the user the command downloads third-party skill files that will run with full agent permissions, then run, with `<tag>` from `latest.tag`:
 
    ```bash
    npx -y skills@latest add https://github.com/tt-a1i/archify/tree/<tag> --skill archify --skill archify-pr --agent claude-code --agent codex --agent github-copilot --copy --yes --gitignore --no-telemetry
    ```
 
-4. **Restore (fresh clone only).** When `skills-lock.json` exists and the folders do not:
+5. **Restore (fresh clone only).** When `skills-lock.json` exists and the folders do not:
 
    ```bash
    npx -y skills@latest install --frozen-lockfile --no-telemetry
    ```
 
    `install` takes no `--yes`; passing it is an error. `--frozen-lockfile` fails instead of changing the lock file.
-5. **Verify.** All must hold; record each as a check with its evidence:
+6. **Verify.** All must hold; record each as a check with its evidence:
    - `node .claude/skills/archify/bin/archify.mjs doctor` and `node .agents/skills/archify/bin/archify.mjs doctor` both report the toolkit ready on their last line and exit 0.
    - Rerun `toolkit_state.py --repo .`: `install_state` is `installed`, both `lock` entries have `ref` equal to the tag and the same `commit`, `installed_versions` is exactly the tag without the `v`, and `gitignore_block` is true.
-   - `git status --porcelain` lists only `.gitignore`, `skills-lock.json` and the context files from step 6.
-6. **Record in the repository.** Add or replace one section, between the markers below, in `AGENTS.md` (for Codex and Copilot) and `CLAUDE.md` (for Claude Code). Create either file when it is missing. Keep everything else in those files unchanged.
+   - `git status --porcelain` lists only `.gitignore`, `skills-lock.json` and the context files from step 7.
+7. **Record in the repository.** Add or replace one section, between the markers below, in `AGENTS.md` (for Codex and Copilot) and `CLAUDE.md` (for Claude Code). Create either file when it is missing. Keep everything else in those files unchanged.
 
    ```markdown
    <!-- diagram-toolkit:start -->
@@ -70,7 +77,7 @@ There is one installation path. Do not offer alternatives; if a step cannot run,
    <!-- diagram-toolkit:end -->
    ```
 
-7. **Commit and hand over.** Commit `.gitignore`, `skills-lock.json`, `AGENTS.md` and `CLAUDE.md` with the message `chore: install diagram toolkit <tag>`. Pushing the branch and opening the pull request follow the approval rules below. Offer diagram-toolkit-ci-drift-guard next when the repository is on GitHub.
+8. **Commit and hand over.** Commit `.gitignore`, `skills-lock.json`, `AGENTS.md` and `CLAUDE.md` with the message `chore: install diagram toolkit <tag>`. Pushing the branch and opening the pull request follow the approval rules below. Offer diagram-toolkit-ci-drift-guard next when the repository is on GitHub.
 
 ## Approval and safety
 
@@ -86,4 +93,4 @@ A completion report with: the tag and commit installed, the agents and folders, 
 
 ## Verification
 
-The install is complete only when every check in step 5 passed in this session. If doctor was not run, the status is not verified.
+The install is complete only when every check in step 6 passed in this session. If doctor was not run, the status is not verified.

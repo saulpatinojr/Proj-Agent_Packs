@@ -5,7 +5,7 @@ Standard: agent-pack-prompt v2.3
 Validated: 2026-12-20
 Status: PASS
 
-Checks: 125  Passed: 125  Failed: 0  Skipped: 0
+Checks: 126  Passed: 126  Failed: 0  Skipped: 0
 
 ## Scope
 
@@ -127,6 +127,7 @@ Checks: 125  Passed: 125  Failed: 0  Skipped: 0
 | structural | pack doc docs/SKILL_INVENTORY.md: describes the current layout | pass |  |
 | structural | pack doc docs/SOURCE_TRACEABILITY.md: describes the current layout | pass |  |
 | structural | pack doc docs/TOOL_PERMISSION_MATRIX.md: describes the current layout | pass |  |
+| structural | pack doc docs/UPSTREAM_COVERAGE.md: describes the current layout | pass |  |
 | structural | pack doc compatibility/capability-map.yml: describes the current layout | pass |  |
 | structural | pack doc compatibility/compatibility-matrix.yml: describes the current layout | pass |  |
 | structural | pack doc compatibility/optional-skills.yml: describes the current layout | pass |  |

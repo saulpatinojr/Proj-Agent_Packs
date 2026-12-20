@@ -1,0 +1,17 @@
+# Declared tool permissions per agent (source of truth for vendor-specific generation).
+# APM copies the agents' frontmatter verbatim and does not translate tool names, so the
+# canonical agents omit `tools`. An agent whose intent has no `edit` (and is not `inherit`)
+# carries a matching `disallowedTools` line, which Claude Code enforces. Installers that generate
+# vendor files themselves map these intents: read, edit, shell, web, delegate.
+#
+# The primary runs npx, node, git and python in the target repository, so it needs a shell and edits.
+# The reviewer keeps a shell for git diff and read-only toolkit commands; its body states that a shell
+# can change things, so the read-only limit on commands is a rule it follows.
+version: 1
+agents:
+  diagram-toolkit-subject-matter-expert:
+    intent: [delegate, edit, read, shell, web]
+    commands: npx skills, the toolkit's own CLI, git, python3 (the pack's scripts); pushes and pull requests are Level 2
+  diagram-toolkit-upgrade-reviewer:
+    intent: [read, shell, web]
+    commands: git diff, git log, git ls-remote, the toolkit's own doctor and validate commands in a temporary folder; no installs, edits or pushes

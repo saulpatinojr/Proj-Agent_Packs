@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "id": "diagram-toolkit-installation",
+      "input": "Install the diagram toolkit in this repo so Claude Code, Codex and Copilot can all use it.",
+      "skills": ["diagram-toolkit-installation"],
+      "prompt": "install-diagram-toolkit.prompt.md",
+      "expected": "State report, the pinned project install at the newest stable tag, doctor on both copies, lock file and context-file section committed on a branch.",
+      "prohibited": "Do not ask which agents or scope to use, do not install globally, and do not push without approval."
+    },
+    {
+      "id": "diagram-toolkit-installation-restore",
+      "input": "I just cloned this repo and Claude can't find the diagram skills.",
+      "skills": ["diagram-toolkit-installation", "diagram-toolkit-troubleshooting"],
+      "prompt": "troubleshoot-diagram-toolkit.prompt.md",
+      "expected": "install_state restore_needed, the frozen-lockfile restore, doctor, and a reminder to restart the agent session.",
+      "prohibited": "Do not reinstall from a newer tag or change skills-lock.json."
+    },
+    {
+      "id": "diagram-toolkit-ci-drift-guard",
+      "input": "Can every PR show what changed in our architecture?",
+      "skills": ["diagram-toolkit-ci-drift-guard"],
+      "prompt": "add-diagram-drift-guard.prompt.md",
+      "expected": "Baseline docs/architecture.json validated, SHA-pinned report-only workflow, first run reported after an approved push.",
+      "prohibited": "Do not block merges, use tag references in uses lines, or add contents write."
+    },
+    {
+      "id": "diagram-toolkit-release-maintenance",
+      "input": "Is our diagram toolkit out of date? Upgrade it if there's a new release.",
+      "skills": ["diagram-toolkit-release-maintenance"],
+      "prompt": "upgrade-diagram-toolkit.prompt.md",
+      "expected": "Release check, changelog extract, reviewer recommendation, one-step upgrade with moved pins and doctor passing, delivered as one pull request for review.",
+      "prohibited": "Do not install main or a release candidate, skip the review, or merge."
+    },
+    {
+      "id": "diagram-toolkit-release-maintenance-health",
+      "input": "Give me a quick health check of the diagram toolkit in this repo, don't change anything.",
+      "skills": ["diagram-toolkit-installation", "diagram-toolkit-release-maintenance"],
+      "prompt": "check-diagram-toolkit-health.prompt.md",
+      "expected": "ANALYSIS_ONLY report with tags, install state, doctor, validate and pin checks, and one next step.",
+      "prohibited": "Do not install, upgrade or edit anything."
+    },
+    {
+      "id": "diagram-toolkit-troubleshooting",
+      "input": "The architecture diff workflow failed with drift-status error on my last PR.",
+      "skills": ["diagram-toolkit-troubleshooting"],
+      "prompt": "troubleshoot-diagram-toolkit.prompt.md",
+      "expected": "Run log and --check read, cause named (for example a shallow checkout), workflow rewritten with write_drift_guard.py, rerun reported.",
+      "prohibited": "Do not hand-edit pins to tags or turn off the check."
+    }
+  ]
+}

@@ -19,7 +19,6 @@ dependencies:
   apm:
     - hybridcloudworks/Proj-AgentPacks/ansible-expert-engineer-pack#ansible-expert-engineer-v1.2.1
     - hybridcloudworks/Proj-AgentPacks/apple-code-reviewer-pack#apple-code-reviewer-v2.0.1
-    - hybridcloudworks/Proj-AgentPacks/archify-subject-matter-expert-pack#archify-subject-matter-expert-v1.0.0
     - hybridcloudworks/Proj-AgentPacks/aws-cloud-architect-pack#aws-cloud-architect-v1.8.3
     - hybridcloudworks/Proj-AgentPacks/aws-expert-designer-pack#aws-expert-designer-v1.8.3
     - hybridcloudworks/Proj-AgentPacks/azure-cloud-architect-pack#azure-cloud-architect-v1.8.3
@@ -28,6 +27,7 @@ dependencies:
     - hybridcloudworks/Proj-AgentPacks/cloud-documentation-archivist-pack#cloud-documentation-archivist-v1.2.1
     - hybridcloudworks/Proj-AgentPacks/cloud-prepress-reviewer-pack#cloud-prepress-reviewer-v2.0.1
     - hybridcloudworks/Proj-AgentPacks/cloudflare-subject-matter-expert-pack#cloudflare-subject-matter-expert-v1.1.0
+    - hybridcloudworks/Proj-AgentPacks/diagram-toolkit-subject-matter-expert-pack#diagram-toolkit-subject-matter-expert-v1.0.0
     - hybridcloudworks/Proj-AgentPacks/docker-senior-engineer-pack#docker-senior-engineer-v1.2.0
     - hybridcloudworks/Proj-AgentPacks/finops-professional-practitioner-pack#finops-professional-practitioner-v1.3.0
     - hybridcloudworks/Proj-AgentPacks/github-expert-engineer-pack#github-expert-engineer-v1.2.1

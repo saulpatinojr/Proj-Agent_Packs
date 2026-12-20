@@ -21,7 +21,7 @@ Architecture comes first: requirements, trade-offs and recorded decisions. The p
 | Assessing, testing and auditing its security | `cloud-cybersecurity-engineer` |
 | Running and explaining it | `finops-professional-practitioner`, `cloud-documentation-archivist` |
 | Teaching it in public: posts, editorials, reviews, newsletters, podcast transcripts | `technical-content-producer` |
-| Keeping Archify diagrams installed, pinned and current in any repository | `archify-subject-matter-expert` |
+| Keeping the diagram toolkit installed, pinned and current in any repository | `diagram-toolkit-subject-matter-expert` |
 
 Install one, then ask its agent for a design or a review:
 
@@ -73,7 +73,6 @@ Status is the shared validator's result with an APM install check for every targ
 |---|---|---|---|---|---|
 | ansible-expert-engineer-pack | 1.2.1 | 1 | 10 | PASS | Examples, templates and prompts gap-filled. |
 | apple-code-reviewer-pack | 2.0.1 | 1 | 6 | PASS | Examples, templates and prompts gap-filled. |
-| archify-subject-matter-expert-pack | 1.0.0 | 2 | 4 | PASS | Validated 2026-12-19 with an APM install check. Installs and maintains Archify (tt-a1i/archify) the one prescribed way; its commands were run against Archify v3.4.0 in a scratch repository. |
 | aws-cloud-architect-pack | 1.8.2 | 1 | 19 | PASS | Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |
 | aws-expert-designer-pack | 1.8.2 | 1 | 10 | PASS | Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |
 | azure-cloud-architect-pack | 1.8.2 | 1 | 20 | PASS | Leaked copy of the AWS agent removed. Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |
@@ -82,6 +81,7 @@ Status is the shared validator's result with an APM install check for every targ
 | cloud-documentation-archivist-pack | 1.2.1 | 1 | 18 | PASS | Examples, templates and prompts gap-filled. |
 | cloud-prepress-reviewer-pack | 2.0.1 | 1 | 15 | PASS | Leaked copy of the AWS agent removed. Examples, templates and prompts gap-filled. |
 | cloudflare-subject-matter-expert-pack | 1.1.0 | 3 | 11 | PASS | Generated from the CloudFlare skill collection. |
+| diagram-toolkit-subject-matter-expert-pack | 1.0.0 | 2 | 4 | PASS | Validated 2026-12-20 with an APM install check. Installs and maintains an upstream diagram toolkit's agent skills the one prescribed way; its commands were run against the toolkit's v3.4.0 release in a scratch repository. |
 | docker-senior-engineer-pack | 1.2.0 | 3 | 6 | PASS | Generated from the Docker skill collection. |
 | finops-professional-practitioner-pack | 1.2.0 | 3 | 8 | PASS | Generated from the FinOps skill collection. |
 | github-expert-engineer-pack | 1.2.1 | 1 | 18 | PASS | Examples, templates and prompts gap-filled. |

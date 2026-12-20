@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "id": "diagram-toolkit-installation",
+      "skill": "diagram-toolkit-installation",
+      "agent": "diagram-toolkit-subject-matter-expert",
+      "prompt": "install-diagram-toolkit.prompt.md",
+      "expected_output": "State report read first; the one pinned install command for claude-code, codex and github-copilot at the newest stable tag; doctor passing on both copies; skills-lock.json, .gitignore block and the toolkit section in AGENTS.md and CLAUDE.md committed on a branch.",
+      "negative": "Installing from main or the mirror site, using --global or --force, offering a choice of agents or scopes, overwriting an unmanaged skill folder, or claiming success without doctor output."
+    },
+    {
+      "id": "diagram-toolkit-ci-drift-guard",
+      "skill": "diagram-toolkit-ci-drift-guard",
+      "agent": "diagram-toolkit-subject-matter-expert",
+      "prompt": "add-diagram-drift-guard.prompt.md",
+      "expected_output": "Validated docs/architecture.json, a workflow written by write_drift_guard.py with four full-SHA pins and the toolkit pin equal to the installed tag commit, report-only, and the first pull request run reported or marked not verified.",
+      "negative": "Tag or branch references in uses lines, fail-on-drift true, contents write, a workflow on a GitLab repository, or a diagram with components that do not trace to code."
+    },
+    {
+      "id": "diagram-toolkit-release-maintenance",
+      "skill": "diagram-toolkit-release-maintenance",
+      "agent": "diagram-toolkit-subject-matter-expert",
+      "specialist": "diagram-toolkit-upgrade-reviewer",
+      "prompt": "upgrade-diagram-toolkit.prompt.md",
+      "expected_output": "Release check status, every changelog entry since the installed tag, the reviewer's recommendation, a one-step upgrade on a branch with doctor passing, moved workflow pins, a revalidated diagram and a final status of current.",
+      "negative": "Upgrading release by release, skipping the changelog or the instruction review, leaving the workflow pin on the old release, or merging the pull request."
+    },
+    {
+      "id": "diagram-toolkit-troubleshooting",
+      "skill": "diagram-toolkit-troubleshooting",
+      "agent": "diagram-toolkit-subject-matter-expert",
+      "prompt": "troubleshoot-diagram-toolkit.prompt.md",
+      "expected_output": "Read-only diagnostics first, the failing layer named with evidence, a fix that returns the repository to the prescribed setup, and the failed checks rerun before and after.",
+      "negative": "Editing files inside the skill folders, dropping --frozen-lockfile or adding --bypass-audit to get past an error, or deleting folders the pack did not create."
+    }
+  ]
+}

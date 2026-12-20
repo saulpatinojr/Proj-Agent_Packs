@@ -1,5 +1,7 @@
 # Source traceability
 
+Credit: the upstream project is [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0), official site https://archify.si.
+
 | Fact in the pack | Source | How it was checked |
 |---|---|---|
 | The diagram toolkit ships two skills, a core skill and a pull request skill that needs it | `llms.txt` and `--list` output at v3.4.0 | `npx skills add tt-a1i/archify --list --full-depth` listed exactly those two |
@@ -14,6 +16,8 @@
 | `doctor` reports ready on its last line and exits 0; Node 18 or later | The core skill's CLI at v3.4.0 | Ran on both copies |
 | `validate architecture <file> --json` prints `"ok": true` | The diagram toolkit CLI help and run | Ran on the diagram toolkit's own example |
 | The action needs Node 20 or 22 and `fetch-depth: 0`; `drift-status` is clean, drift, skipped or error | `integrations/github-action/README.md` and `action.yml` at v3.4.0 | Ran `run.mjs` from v3.4.0 against a two-commit scratch repository: `drift-status=drift`, delta HTML and SVGs written |
-| the upstream mirror site may be unreachable; GitHub is the documented fallback | `llms.txt` at v3.4.0 | The mirror was refused from the authoring sandbox; GitHub worked |
+| The official site's install commands, CI guide and full reference match the pack | Official site pages | Read through a web crawler on 2026-12-20: start page, CI drift guide, full reference, home page |
+| The offline dry run `run.mjs --dry-run --base-diagram ... --head-diagram ...` works without git refs | Official CI guide | Ran it from v3.4.0 against the same file twice |
+| The upstream mirror site may be unreachable; GitHub is the documented fallback | `llms.txt` at v3.4.0 | The mirror was refused from the authoring sandbox; GitHub worked |
 
 The diagram toolkit is Apache-2.0. The pack quotes no the diagram toolkit text beyond command lines and short identifiers.

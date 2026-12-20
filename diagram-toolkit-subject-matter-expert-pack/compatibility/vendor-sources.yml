@@ -7,6 +7,9 @@
     {"id": "toolkit-changelog", "url": "https://github.com/tt-a1i/archify/blob/v3.4.0/CHANGELOG.md", "status": "verified", "application": "Release history and what upgrades read."},
     {"id": "the upstream diff action", "url": "https://github.com/tt-a1i/archify/tree/v3.4.0/integrations/github-action", "status": "verified", "application": "Action inputs, outputs, Node 20 or 22, fetch-depth 0, sticky comment, fail-on-drift."},
     {"id": "toolkit-cli", "url": "https://github.com/tt-a1i/archify/blob/v3.4.0/archify/bin/archify.mjs", "status": "verified", "application": "doctor, validate and render commands."},
+    {"id": "toolkit-full-reference", "url": "https://archify.si/llms-full.txt", "status": "verified 2026-12-20 through a web crawler", "application": "Authoritative sources, supported agents, prerequisites, what the toolkit does not claim, lookalike projects."},
+    {"id": "toolkit-start", "url": "https://archify.si/start", "status": "verified 2026-12-20 through a web crawler", "application": "Global and project-only install commands for each agent."},
+    {"id": "toolkit-ci-drift", "url": "https://archify.si/pr-diff-ci-drift", "status": "verified 2026-12-20 through a web crawler", "application": "Action contract: analysis-path in auto mode, sticky comment needs token and pull-requests write, preview-base-url, offline dry run, third-party lookalike action."},
     {"id": "skills-cli", "url": "https://www.npmjs.com/package/skills", "status": "verified by running version 1.11.0", "application": "add, install, remove, list, --copy, --gitignore, --no-telemetry, --frozen-lockfile, skills-lock.json."}
   ]
 }

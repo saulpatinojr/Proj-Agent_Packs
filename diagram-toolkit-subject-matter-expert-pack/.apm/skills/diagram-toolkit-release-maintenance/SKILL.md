@@ -65,3 +65,7 @@ Installed and new tags with commits, the changelog extract, breaking changes and
 ## Verification
 
 Complete only when doctor passed on both copies with the new version, `toolkit_release_check.py` reported `current` with no problems, and `validate` passed for `docs/architecture.json` when it exists.
+
+## Credit
+
+This skill installs and drives [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0, official site https://archify.si). The pack ships none of its code; it calls the released skills, CLI and GitHub Action.

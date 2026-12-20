@@ -20,7 +20,7 @@ Engineers, architects and repository owners who want the core and pull request s
 ## Non-goals
 
 - Drawing diagrams for the user's own questions: that is the diagram toolkit's own core skill once installed.
-- User-profile installs, agents other than Claude Code, Codex and GitHub Copilot, the the upstream mirror site mirror, `main`, release candidates.
+- User-profile installs, agents other than Claude Code, Codex and GitHub Copilot, the upstream mirror site, `main`, release candidates.
 - Changing the diagram toolkit itself, or merging pull requests.
 
 ## Success

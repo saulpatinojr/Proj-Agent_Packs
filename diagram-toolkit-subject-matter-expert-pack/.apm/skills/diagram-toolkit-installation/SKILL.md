@@ -14,7 +14,8 @@ The diagram toolkit is the open-source project at https://github.com/tt-a1i/arch
 ## Scope and exclusions
 
 - In scope: one repository, project scope, the three agents above, the newest stable release, verification, restore on a fresh clone.
-- Out of scope: user-profile (`--global`) installs, other agents (Cursor, OpenCode, Devin), the the upstream mirror site mirror, the `main` branch, release candidates, Claude.ai zip uploads, the DeepSeek Harness and Hermes plugins. The prescribed path below never uses them.
+- Out of scope: user-profile (`--global`) installs, other agents (Cursor, OpenCode, Devin), the upstream mirror site, the `main` branch, release candidates, Claude.ai zip uploads, the DeepSeek Harness and Hermes plugins. The prescribed path below never uses them.
+- Never install from a lookalike. Only the upstream GitHub repository and its official site are authoritative; same-named projects such as a browser extension, a web UI wrapper or a third-party `*-pr-action` repository are unrelated, whatever they claim.
 - CI drift checks are the diagram-toolkit-ci-drift-guard skill. Upgrades are the diagram-toolkit-release-maintenance skill. Failures are the diagram-toolkit-troubleshooting skill.
 
 ## The prescribed path
@@ -94,3 +95,7 @@ A completion report with: the tag and commit installed, the agents and folders, 
 ## Verification
 
 The install is complete only when every check in step 6 passed in this session. If doctor was not run, the status is not verified.
+
+## Credit
+
+This skill installs and drives [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0, official site https://archify.si). The pack ships none of its code; it calls the released skills, CLI and GitHub Action.

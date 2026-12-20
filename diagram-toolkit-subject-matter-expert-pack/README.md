@@ -2,6 +2,10 @@
 
 Version 1.0.0. Built to agent-pack-prompt v2.3. One user-facing primary agent, one optional read-only specialist, four skills, one instruction file and five prompts for installing, verifying, upgrading and repairing the diagram toolkit in any repository.
 
+## Credit
+
+This pack installs and maintains [Archify](https://github.com/tt-a1i/archify), an open-source agent skill by tt-a1i (Apache-2.0, official site https://archify.si). Every diagram, explainer, Code Analysis run and pull request walkthrough is Archify's work; this pack only installs, pins, verifies, upgrades and repairs it, and ships none of its code.
+
 ## What is in the pack
 
 - `apm.yml` and `.apm/`: the canonical source, with `agents/`, `skills/`, `instructions/` and `prompts/`. Every vendor file is generated from here. Each skill folder carries its own scripts, so a skill works when installed alone.

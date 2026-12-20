@@ -25,7 +25,7 @@ Make architecture changes visible in review. Every pull request gets a Before / 
 | Trigger | Every `pull_request` |
 | Permissions | `contents: read`, `pull-requests: write` |
 | Pins | Every `uses:` pinned to a full commit SHA with the tag as a comment; the toolkit pin is the installed release's tag commit |
-| Code Analysis | On when the repository's main supported language is `ts`, `py`, `java` or `kotlin`; `analysis-path` is `src` when that folder exists, otherwise `.` |
+| Code Analysis | On when the repository's main supported language is `ts`, `py`, `java` or `kotlin`; `analysis-path` is `src` when that folder exists, otherwise `.`. Without `analysis-path`, a pull request that changes only source files reports `drift-status` `skipped`, so other languages get the diagram comparison only. |
 | Report output | `.diagram-diff/`, git-ignored, uploaded as the `architecture-diff` artifact |
 
 ## Workflow
@@ -43,7 +43,7 @@ Make architecture changes visible in review. Every pull request gets a Before / 
    ```
 
    Leave out `--language` and `--source-root` when `action_language` is null. The script resolves every pin with `git ls-remote`, writes the workflow and adds `/.diagram-diff/` to `.gitignore`. It refuses to write when a pin cannot be resolved.
-4. **Check locally.** `python3 scripts/write_drift_guard.py --repo . --check` lists four pins and no unpinned `uses:`. The diagram toolkit pin's SHA equals `pinned.commit`.
+4. **Check locally.** `python3 scripts/write_drift_guard.py --repo . --check` lists four pins and no unpinned `uses:`. The toolkit pin's SHA equals `pinned.commit`. Then run the action's own offline dry run from a temporary clone of the installed tag, as the upstream CI guide recommends: `node <clone>/integrations/github-action/run.mjs --dry-run --base-diagram docs/architecture.json --head-diagram docs/architecture.json` must finish with `drift-status` `clean`.
 5. **Commit.** Commit `docs/architecture.json`, the workflow and `.gitignore` with `ci: add architecture diff <tag>`.
 6. **Prove it on a pull request.** After the user approves pushing, open the pull request. The workflow's first run must finish green and post the sticky comment; `drift-status` in the run log is `clean`, `drift` or `skipped`, never `error`. Until that run is seen, the guard is not verified.
 
@@ -67,3 +67,7 @@ The tag and four pins, whether Code Analysis is on and for which language and pa
 ## Verification
 
 Complete only when `validate` printed `"ok": true`, `--check` showed four SHA pins, and a workflow run on a pull request finished without `error`.
+
+## Credit
+
+This skill installs and drives [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0, official site https://archify.si). The pack ships none of its code; it calls the released skills, CLI and GitHub Action.

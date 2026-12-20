@@ -1,6 +1,6 @@
 # Upstream coverage
 
-What the upstream toolkit ships (v3.4.0 and `main` at `fdca69d`, read 2026-12-20) and what this pack does with each piece. "Uses" means a skill calls it; "leaves to the core skill" means the installed upstream skill already does it and this pack must not repeat it; "out of scope" is a deliberate exclusion recorded in `DESIGN_DECISIONS.md`.
+What the upstream toolkit, [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0), ships (v3.4.0 and `main` at `fdca69d`, read 2026-12-20, plus the official site's start page, CI guide and full reference) and what this pack does with each piece. "Uses" means a skill calls it; "leaves to the core skill" means the installed upstream skill already does it and this pack must not repeat it; "out of scope" is a deliberate exclusion recorded in `DESIGN_DECISIONS.md`.
 
 ## The upstream skills
 

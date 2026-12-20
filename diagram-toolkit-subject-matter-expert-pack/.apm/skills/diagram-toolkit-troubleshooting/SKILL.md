@@ -43,6 +43,8 @@ Name the failing layer before changing anything: runtime (Node, npx), network, t
 | A delivered diagram shows an "update available" notice | The diagram toolkit's own update check found a newer release | Run the diagram-toolkit-release-maintenance skill. The notice never installs anything. |
 | `drift-status` is `error`, or the action cannot find the base commit | Shallow checkout | The workflow must keep `fetch-depth: 0`; rewrite it with `write_drift_guard.py`. |
 | The action fails on Node | The action needs Node 20 or 22 | Keep `node-version: 22` in the workflow. |
+| `drift-status` is `skipped` on a pull request that changed source | No `analysis-path` (the repository's language is not one the action bundles) | Expected. The action bundles ts, py, java and kotlin only; other languages need Code Analysis run locally by the core skill. |
+| A workflow or install points at a same-named third-party project | A lookalike repository | Replace it with the prescribed source and action; the lookalikes are unrelated to the upstream project. |
 | No pull request comment | A fork pull request, or `pull-requests: write` missing | Forks get the artifact only, by design. For same-repository pull requests, restore the workflow's permissions by rewriting it. |
 | Code Analysis runs out of memory or disk | Large repository with `analysis-path: .` | Rewrite the workflow with `--source-root` set to the main source folder. |
 | `validate` fails on `docs/architecture.json` after an upgrade | Schema change in the new release | Apply the migration the changelog names, keep IDs, validate again; if it cannot pass, roll the upgrade back. |
@@ -62,3 +64,7 @@ The failing layer, the evidence, the fix applied or proposed, the checks rerun w
 ## Verification
 
 Fixed means the original failing check now passes in this session, and `toolkit_release_check.py` reports `current` or `update_available` with no problems.
+
+## Credit
+
+This skill installs and drives [Archify](https://github.com/tt-a1i/archify) by tt-a1i (Apache-2.0, official site https://archify.si). The pack ships none of its code; it calls the released skills, CLI and GitHub Action.

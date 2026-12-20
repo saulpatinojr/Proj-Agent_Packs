@@ -1,4 +1,4 @@
-# Managed by the diagram-toolkit-subject-matter-expert agent. The diagram toolkit @@TOOLKIT_TAG@@.
+# Managed by the diagram-toolkit-subject-matter-expert agent. Diagram toolkit @@TOOLKIT_TAG@@.
 # Compares docs/architecture.json between the pull request's base and head and posts one sticky comment.
 # Report only: fail-on-drift stays 'false' until the repository owner decides to block on drift.
 # Every action is pinned to a full commit SHA; the agent updates the pins when it upgrades the diagram toolkit.

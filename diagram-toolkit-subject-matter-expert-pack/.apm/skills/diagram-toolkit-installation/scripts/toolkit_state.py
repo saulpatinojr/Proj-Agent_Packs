@@ -2,8 +2,8 @@
 """Report the diagram toolkit state of one repository as JSON, without changing anything.
 
 Reads the repository on disk: git facts, Node.js, CI system, agent context files, source languages,
-the four the diagram toolkit skill folders, skills-lock.json, the .gitignore block and the drift guard workflow.
-With --latest it also asks GitHub (git ls-remote, no API token) for the newest stable the diagram toolkit tag.
+the four diagram toolkit skill folders, skills-lock.json, the .gitignore block and the drift guard workflow.
+With --latest it also asks GitHub (git ls-remote, no API token) for the newest stable diagram toolkit tag.
 
 Usage: python3 toolkit_state.py [--repo PATH] [--latest]
 Exit 0 when the report was written, 2 when PATH is not a directory.
@@ -203,7 +203,7 @@ def state(repo: Path, latest: bool) -> dict[str, object]:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", default=".")
-    parser.add_argument("--latest", action="store_true", help="look up the newest stable the diagram toolkit tag on GitHub")
+    parser.add_argument("--latest", action="store_true", help="look up the newest stable diagram toolkit tag on GitHub")
     args = parser.parse_args(argv)
     repo = Path(args.repo).resolve()
     if not repo.is_dir():

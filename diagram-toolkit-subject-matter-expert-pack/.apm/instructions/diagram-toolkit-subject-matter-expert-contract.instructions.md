@@ -1,10 +1,10 @@
 ---
-description: "Approval levels, specialist handoff rules and the completion report format for the diagram toolkit Subject Matter Expert pack. Always on; the pack's agents, skills and prompts refer to it."
+description: "Approval levels, specialist handoff rules and the completion report format for the Diagram Toolkit Subject Matter Expert pack. Always on; the pack's agents, skills and prompts refer to it."
 applyTo: "**"
 ---
 # Diagram toolkit subject matter expert contract
 
-This instruction is installed with the pack so that every agent, skill and prompt in it can rely on the same rules. It governs work done through this pack's agents, skills and prompts: installing, configuring, verifying, upgrading and repairing the diagram toolkit (https://github.com/tt-a1i/archify) in a repository. It does not change how unrelated work is handled.
+This instruction is installed with the pack so that every agent, skill and prompt in it can rely on the same rules. It governs work done through this pack's agents, skills and prompts: installing, configuring, verifying, upgrading and repairing the diagram toolkit in a repository. It does not change how unrelated work is handled.
 
 ## Ground rules
 

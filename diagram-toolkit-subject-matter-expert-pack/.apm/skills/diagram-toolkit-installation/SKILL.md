@@ -63,8 +63,8 @@ There is one installation path. Do not offer alternatives; if a step cannot run,
 
    ```markdown
    <!-- diagram-toolkit:start -->
-   ## the diagram toolkit
-   the diagram toolkit <tag> is installed for Claude Code, Codex and GitHub Copilot from tt-a1i/archify, pinned in `skills-lock.json`.
+   ## Diagram toolkit
+   Diagram toolkit <tag> is installed for Claude Code, Codex and GitHub Copilot from its upstream GitHub repository, pinned in `skills-lock.json`.
    The skill folders are not committed. After cloning, restore them with `npx -y skills@latest install --frozen-lockfile --no-telemetry`, then check with `node .claude/skills/archify/bin/archify.mjs doctor`.
    Do not edit files under `.claude/skills/archify*` or `.agents/skills/archify*`; upgrades replace them.
    <!-- diagram-toolkit:end -->

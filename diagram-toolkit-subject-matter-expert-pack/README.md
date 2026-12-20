@@ -49,8 +49,8 @@ Canonical agents declare no `tools`. See `docs/TOOL_PERMISSION_MATRIX.md` and `c
 ## Check the scripts and reports by hand
 
 ```bash
-python .apm/skills/archify-installation/scripts/toolkit_state.py --repo /path/to/repo --latest
-python .apm/skills/archify-release-maintenance/scripts/toolkit_release_check.py --repo /path/to/repo
+python .apm/skills/diagram-toolkit-installation/scripts/toolkit_state.py --repo /path/to/repo --latest
+python .apm/skills/diagram-toolkit-release-maintenance/scripts/toolkit_release_check.py --repo /path/to/repo
 python tooling/completion_contract.py report.json
 python -m unittest discover -s tests
 ```

@@ -2,7 +2,7 @@
 
 Pack: technical-content-producer 1.0.0
 Standard: agent-pack-prompt v2.3
-Validated: 2026-12-19
+Validated: 2026-12-20
 Status: PASS
 
 Checks: 175  Passed: 175  Failed: 0  Skipped: 0

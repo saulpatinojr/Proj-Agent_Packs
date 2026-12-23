@@ -548,6 +548,8 @@ def executable(root: Path, rep: Report, info: dict[str, object], install_check: 
                               cwd=root, capture_output=True, text=True, env=env)
         tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
         rep.add("executable", "pack unit tests (python -m unittest discover -s tests)", proc.returncode == 0, tail[0])
+        if proc.returncode:  # the summary line alone does not say which tests failed, or why
+            print("\n".join((proc.stderr or proc.stdout).splitlines()[-200:]), file=sys.stderr)
     else:
         rep.add("executable", "pack unit tests", None, "no test_*.py in tests/")
 

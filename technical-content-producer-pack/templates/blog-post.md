@@ -1,6 +1,6 @@
 ---
-title: <title that names the reader's problem or the payoff>
-subtitle: <one sentence: what the reader will be able to do>
+title: "<title that names the reader's problem or the payoff>"
+subtitle: "<one sentence: what the reader will be able to do>"
 date: <YYYY-MM-DD>
 tags: [<tag>, <tag>]
 ---

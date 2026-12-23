@@ -1,5 +1,8 @@
-Subject: <under about 60 characters, matches the lead>
-Preview: <one line>
+---
+title: "<subject line, under about 60 characters, matches the lead>"
+preview: "<preview text, one line>"
+date: <YYYY-MM-DD>
+---
 
 <Greeting in the author's style.>
 

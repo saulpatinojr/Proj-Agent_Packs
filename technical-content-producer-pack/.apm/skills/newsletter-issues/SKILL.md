@@ -35,13 +35,13 @@ source-verification-and-citation for every link and fact; web access to open eac
 3. Summarise each link in one or two sentences in the author's words: what it is, why the reader should care. No copied blurbs.
 4. Add one teaching tip or "Did you know" that is sourced.
 5. Close with the call to action from the publication profile (reply, try the lab, join the session) and nothing pushier.
-6. Write the subject line (under about 60 characters) and preview text that match the lead, without clickbait.
+6. Write the subject line (under about 60 characters) and preview text that match the lead, without clickbait, as the draft's front matter `title` and `preview`, so the draft lint and the reviewer read them like any other piece.
 7. Format so it reads in plain text: short paragraphs, links on their own words, no layout that breaks without HTML.
 8. Hand to editorial-quality-gate.
 
 ## Output
 
-- The issue draft with subject line, preview text, sections and links.
+- The issue draft with front matter (`title` for the subject line, `preview`, `date`), sections and links.
 - Ledger entries for each link and fact.
 
 ## Validation

@@ -1,5 +1,5 @@
 ---
-title: <a claim the piece can support>
+title: "<a claim the piece can support>"
 date: <YYYY-MM-DD>
 ---
 

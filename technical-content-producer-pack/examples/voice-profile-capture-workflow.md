@@ -24,10 +24,10 @@ The author confirmed the inferred rule and added "never say leverage". Both went
 
 - Status: VERIFIED_COMPLETE
 - Outcome: voice profile written and confirmed
-- Piece: voice profile; format: profile; audience: the producer and reviewer; workboard stage: not applicable
+- Piece: voice profile; format: voice profile; audience: the producer and reviewer; workboard stage: not applicable
 - Acceptance criteria: every rule cites a sample or the author's words (passed); inferred rules confirmed (passed)
 - Claims: none; sources: eight samples listed in the profile
 - Checks: rule-to-evidence scan, method manual, observed 14 of 14 rules cited, passed
-- Review: not required for a profile; approvals: Level 1, granted by the request
+- Review: not required (a voice profile is never published); approvals: Level 1, granted by the request
 - Assumptions: the eight samples were written by the author alone (author confirmed)
 - Unverified items: none; risks: none; followups: refresh after ten more posts

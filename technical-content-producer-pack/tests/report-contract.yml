@@ -78,5 +78,15 @@
     ".content-studio/publication-profile.md",
     ".content-studio/workboard.md"
   ],
-  "fallback": "The draft is prepared, but these claims are not verified against a primary source."
+  "fallback": "The draft is prepared, but these claims are not verified against a primary source.",
+  "review_states": [
+    "pending",
+    "not_required"
+  ],
+  "unpublished_formats": [
+    "voice profile",
+    "publication profile",
+    "workboard",
+    "content plan"
+  ]
 }

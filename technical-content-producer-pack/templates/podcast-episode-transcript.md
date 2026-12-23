@@ -1,5 +1,5 @@
 ---
-title: <episode title>
+title: "<episode title>"
 episode: <number>
 length_minutes: <n>
 type: <written episode | recorded transcript, verbatim | recorded transcript, clean verbatim>

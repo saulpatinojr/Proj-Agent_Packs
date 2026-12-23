@@ -339,7 +339,10 @@ class ReviewFindingTests(unittest.TestCase):
             for extra in ([], ["--json"]):
                 with self.subTest(field=field, extra=extra):
                     code, out, err = call(risk, [path, "--as-of", AS_OF, *extra])
-                    self.assertIn(code, (0, 1))
+                    if code == 2:  # this system (Windows) cannot read so deep: a clean refusal
+                        self.assertIn("nested", err)
+                    else:
+                        self.assertIn(code, (0, 1))
                     self.assertNotIn("Traceback", out + err)
 
 

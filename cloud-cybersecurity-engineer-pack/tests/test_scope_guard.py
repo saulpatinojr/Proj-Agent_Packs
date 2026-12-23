@@ -959,7 +959,10 @@ class ReviewFindingTests(unittest.TestCase):
             for argv in (["validate", path], ["check", path, "--target", "192.0.2.10", "--at", INSIDE]):
                 with self.subTest(where=label, command=argv[0]):
                     code, out, err = call(guard, argv)
-                    self.assertIn(code, (0, 1))
+                    if code == 2:  # this system (Windows) cannot read so deep: a clean refusal
+                        self.assertIn("nested", err)
+                    else:
+                        self.assertIn(code, (0, 1))
                     self.assertNotIn("Traceback", out + err)
 
 

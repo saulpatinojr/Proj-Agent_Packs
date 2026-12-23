@@ -21,6 +21,7 @@ Architecture comes first: requirements, trade-offs and recorded decisions. The p
 | Assessing, testing and auditing its security | `cloud-cybersecurity-engineer` |
 | Running and explaining it | `finops-professional-practitioner`, `cloud-documentation-archivist` |
 | Teaching it in public: posts, editorials, reviews, newsletters, podcast transcripts | `technical-content-producer` |
+| Keeping architecture diagram skills installed, current and drift-checked in any repository | `architecture-drift-guardian` |
 
 Install one, then ask its agent for a design or a review:
 
@@ -72,6 +73,7 @@ Status is the shared validator's result with an APM install check for every targ
 |---|---|---|---|---|---|
 | ansible-expert-engineer-pack | 1.2.1 | 1 | 10 | PASS | Examples, templates and prompts gap-filled. |
 | apple-code-reviewer-pack | 2.0.1 | 1 | 6 | PASS | Examples, templates and prompts gap-filled. |
+| architecture-drift-guardian-pack | 1.0.0 | 2 | 4 | PASS | Validated 2026-12-20 with an APM install check. Installs, pins, upgrades and drift-checks the open-source [Archify](https://github.com/tt-a1i/archify) diagram skills (Apache-2.0) the one prescribed way; its commands were run against v3.4.0 in a scratch repository. |
 | aws-cloud-architect-pack | 1.8.2 | 1 | 19 | PASS | Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |
 | aws-expert-designer-pack | 1.8.2 | 1 | 10 | PASS | Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |
 | azure-cloud-architect-pack | 1.8.2 | 1 | 20 | PASS | Leaked copy of the AWS agent removed. Examples, templates and prompts gap-filled. Ships its own copy of the five Draw.io skills (AWS, Azure and Google Cloud diagrams). |

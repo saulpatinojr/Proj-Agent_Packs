@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generated_from": ".apm/skills/*/SKILL.md",
+  "skills": {
+    "diagram-toolkit-ci-drift-guard": {
+      "description": "Add the diagram toolkit's architecture drift check to a GitHub repository - a source-backed baseline docs/architecture.json made with the installed core skill, and the upstream diff action workflow pinned to full commit SHAs that compares the diagram on every pull request, adds Code Analysis for TypeScript, JavaScript, Python, Java or Kotlin sources, and posts one sticky report comment without blocking merges. Use when a user wants architecture diffs on pull requests, a CI drift guard, the upstream diff action, or a committed architecture diagram that stays current.",
+      "activation": "Use when a user wants architecture diffs on pull requests, a CI drift guard, the upstream diff action, or a committed architecture diagram that stays current.",
+      "source": ".apm/skills/diagram-toolkit-ci-drift-guard/SKILL.md"
+    },
+    "diagram-toolkit-installation": {
+      "description": "Install the diagram toolkit (two agent skills published in an upstream GitHub repository) into one repository the single supported way - project scope, pinned to the newest stable release tag, for Claude Code, Codex and GitHub Copilot, with skills-lock.json committed, the skill folders git-ignored, restore instructions in the repository's agent context files, and doctor verification. Use when a user asks to install, add, set up, restore or re-install the diagram toolkit in a repository, or when a clone has skills-lock.json but no toolkit skill folders.",
+      "activation": "Use when a user asks to install, add, set up, restore or re-install the diagram toolkit in a repository, or when a clone has skills-lock.",
+      "source": ".apm/skills/diagram-toolkit-installation/SKILL.md"
+    },
+    "diagram-toolkit-release-maintenance": {
+      "description": "Keep a repository's diagram toolkit current - detect a newer stable release, read every changelog entry since the installed version, have the release diff reviewed before third-party skill instructions change, upgrade both skills to the newest stable tag in one step, move the upstream diff action pin to the same release, revalidate docs/architecture.json and deliver the upgrade as one pull request. Use when a user asks whether the diagram toolkit is up to date, wants to upgrade, update or bump the diagram toolkit, sees a diagram toolkit update notice, or wants a routine maintenance check.",
+      "activation": "Use when a user asks whether the diagram toolkit is up to date, wants to upgrade, update or bump the diagram toolkit, sees a diagram toolkit update notice, or wants a routine maintenance check.",
+      "source": ".apm/skills/diagram-toolkit-release-maintenance/SKILL.md"
+    },
+    "diagram-toolkit-troubleshooting": {
+      "description": "Diagnose and fix a broken diagram toolkit setup in a repository - failed npx skills installs or restores, lock file mismatches, doctor failures, Node.js version problems, unmanaged skill folder conflicts, copies that disagree, agents that do not see the skills, update notices, and the upstream diff action workflow failures or missing pull request comments. Use when a diagram toolkit install, restore, upgrade, doctor run or architecture diff workflow fails, or when the diagram toolkit does not appear or behave as expected in Claude Code, Codex or GitHub Copilot.",
+      "activation": "Use when a diagram toolkit install, restore, upgrade, doctor run or architecture diff workflow fails, or when the diagram toolkit does not appear or behave as expected in Claude Code, Codex or GitHub Copilot.",
+      "source": ".apm/skills/diagram-toolkit-troubleshooting/SKILL.md"
+    }
+  }
+}

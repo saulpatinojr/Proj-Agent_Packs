@@ -48,7 +48,15 @@ jobs:
           NAME: ${{ steps.tag.outputs.name }}
           VERSION: ${{ steps.tag.outputs.version }}
         run: |
+          # The description comes first: what the person typed on the releases page, or else the pack's own
+          # line from apm.yml. Everything from the generated heading down is replaced, so a re-run adds nothing twice.
+          if typed=$(gh release view "$TAG" --json body --jq .body 2>/dev/null); then exists=yes; else exists=no; typed=""; fi
+          about="${typed%%"## $NAME $VERSION"*}"
+          if [ -z "${about//[[:space:]]/}" ]; then
+            about=$(python -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1], encoding="utf-8")).get("description") or "")' "$PACK/apm.yml")
+          fi
           {
+            printf '%s\n\n' "$about"
             echo "## $NAME $VERSION"
             echo
             echo "Install into a project with APM:"
@@ -63,7 +71,7 @@ jobs:
           } > notes.md
           # A tag made on GitHub's "Draft a new release" page arrives with its release already published, so
           # fill that one in. A pushed tag has no release yet. --clobber lets a re-run replace its own files.
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if [ "$exists" = yes ]; then
             gh release upload "$TAG" --clobber "$PACK"/dist/*.zip "$PACK/dist/SHA256SUMS.txt"
             gh release edit "$TAG" --title "$NAME $VERSION" --notes-file notes.md
           else

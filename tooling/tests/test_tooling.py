@@ -532,27 +532,42 @@ class RepoToolsTests(unittest.TestCase):
 
         steps = yaml.safe_load((REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8"))
         script = next(s["run"] for s in steps["jobs"]["release"]["steps"] if s.get("name") == "publish the release")
-        for exists, expected in ((True, ["view", "upload", "edit"]), (False, ["view", "create"])):
-            with self.subTest(release_exists=exists), tempfile.TemporaryDirectory() as folder:
+        generated = "## demo 1.0.0\n\nold notes\n"
+        for case, body, expected, about in (
+            ("pushed tag, no release", None, ["view", "create"], "From the manifest."),
+            ("browser, description typed", "Typed text.\n", ["view", "upload", "edit"], "Typed text."),
+            ("browser, left empty", "", ["view", "upload", "edit"], "From the manifest."),
+            ("re-run", "Typed text.\n\n" + generated, ["view", "upload", "edit"], "Typed text."),
+        ):
+            with self.subTest(case), tempfile.TemporaryDirectory() as folder:
                 tmp = Path(folder)
                 dist = tmp / "demo-pack" / "dist"
                 dist.mkdir(parents=True)
                 (dist / "demo.zip").write_text("zip", encoding="utf-8")
                 (dist / "SHA256SUMS.txt").write_text("sum", encoding="utf-8")
                 (tmp / "demo-pack" / "VALIDATION_REPORT.md").write_text("ok\n", encoding="utf-8")
-                # A stand-in gh: it records each call, and `view` answers whether the release exists.
-                gh = tmp / "bin" / "gh"
-                gh.parent.mkdir()
-                gh.write_text(f'#!/bin/sh\necho "$*" >> "{tmp}/calls"\n[ "$2" != view ] || exit {0 if exists else 1}\n',
-                              encoding="utf-8")
-                gh.chmod(0o755)
-                env = {**os.environ, "PATH": f"{gh.parent}{os.pathsep}{os.environ['PATH']}", "TAG": "demo-v1.0.0",
+                (tmp / "demo-pack" / "apm.yml").write_text("description: From the manifest.\n", encoding="utf-8")
+                (tmp / "body").write_text(body or "", encoding="utf-8")
+                # Stand-ins: gh records each call and answers `view` with the release's text, or fails when
+                # there is no release; python is this one, which has PyYAML as the release job's does.
+                tools = tmp / "bin"
+                tools.mkdir()
+                view = "exit 1" if body is None else f'cat "{tmp}/body"'
+                (tools / "gh").write_text(f'#!/bin/sh\necho "$*" >> "{tmp}/calls"\n[ "$2" != view ] || {view}\n', encoding="utf-8")
+                (tools / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
+                for tool in tools.iterdir():
+                    tool.chmod(0o755)
+                env = {**os.environ, "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}", "TAG": "demo-v1.0.0",
                        "PACK": "demo-pack", "NAME": "demo", "VERSION": "1.0.0", "GITHUB_REPOSITORY": "owner/repo"}
                 subprocess.run(["bash", "-e", "-c", script], cwd=tmp, env=env, check=True)
                 calls = (tmp / "calls").read_text(encoding="utf-8").splitlines()
                 self.assertEqual([call.split()[1] for call in calls], expected)
                 self.assertIn("demo-pack/dist/demo.zip", calls[1])
                 self.assertIn("demo-pack/dist/SHA256SUMS.txt", calls[1])
+                notes = (tmp / "notes.md").read_text(encoding="utf-8")
+                self.assertTrue(notes.startswith(about), notes)
+                self.assertEqual(notes.count("## demo 1.0.0"), 1)
+                self.assertNotIn("old notes", notes)
 
     def test_checkout_is_pinned_at_a_version_that_keeps_annotated_tags(self):
         for workflow in sorted((REPO / ".github" / "workflows").glob("*.yml")):

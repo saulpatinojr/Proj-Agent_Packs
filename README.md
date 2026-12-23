@@ -118,6 +118,8 @@ Generated packs always arrive as pull requests on a `pack/<name>` branch; mergin
 
 To release a pack: `git tag -a python-distinguished-engineer-v2.6.0 -m "python-distinguished-engineer-pack 2.6.0" && git push origin python-distinguished-engineer-v2.6.0`. Tag a commit on `main`: a tag runs the release and publish workflows as they are in the tagged commit. Push each release tag with its own `git push`: GitHub starts no workflow for tags when more than three are pushed at once, so a batch push creates no releases.
 
+Without a terminal: open `https://github.com/saulpatinojr/Proj-Agent_Packs/releases/new?tag=python-distinguished-engineer-v2.6.0&target=main` with the pack's own tag in place of the example, and click **Publish release**. GitHub creates the tag and an empty release, and the `release` workflow then adds the notes and the archives.
+
 ## Working on packs
 
 Edit in a normal git clone, not in a synced folder. Shared tooling lives in `tooling/` at the repository root; packs carry only their own helper scripts.

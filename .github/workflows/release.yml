@@ -1,6 +1,7 @@
 name: release
 
-# Push a tag named <pack-name>-v<version>, for example python-distinguished-engineer-v2.1.0.
+# Push a tag named <pack-name>-v<version>, for example python-distinguished-engineer-v2.1.0, or publish a
+# release with that tag on GitHub's releases page (README, "To release a pack").
 # The tag's version must equal the pack's apm.yml version. The pack is validated, built, and its archives and
 # checksums are attached to a GitHub release. Archives are never committed to the repository.
 on:
@@ -60,5 +61,12 @@ jobs:
             echo
             echo "Archives below are built from the tagged source; verify them with SHA256SUMS.txt."
           } > notes.md
-          gh release create "$TAG" --title "$NAME $VERSION" --notes-file notes.md \
-            "$PACK"/dist/*.zip "$PACK/dist/SHA256SUMS.txt"
+          # A tag made on GitHub's "Draft a new release" page arrives with its release already published, so
+          # fill that one in. A pushed tag has no release yet. --clobber lets a re-run replace its own files.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber "$PACK"/dist/*.zip "$PACK/dist/SHA256SUMS.txt"
+            gh release edit "$TAG" --title "$NAME $VERSION" --notes-file notes.md
+          else
+            gh release create "$TAG" --title "$NAME $VERSION" --notes-file notes.md \
+              "$PACK"/dist/*.zip "$PACK/dist/SHA256SUMS.txt"
+          fi

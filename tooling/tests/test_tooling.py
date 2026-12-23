@@ -526,6 +526,34 @@ class RepoToolsTests(unittest.TestCase):
         self.assertLess(fetch, push, "restore the annotated tags before mirroring them")
         self.assertNotIn("if", steps[fetch], "the tag fetch must always run")
 
+    @unittest.skipIf(os.name == "nt", "the release job runs on Linux; Windows' bash may be WSL")
+    def test_release_fills_in_a_release_made_in_the_browser(self):
+        import yaml
+
+        steps = yaml.safe_load((REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8"))
+        script = next(s["run"] for s in steps["jobs"]["release"]["steps"] if s.get("name") == "publish the release")
+        for exists, expected in ((True, ["view", "upload", "edit"]), (False, ["view", "create"])):
+            with self.subTest(release_exists=exists), tempfile.TemporaryDirectory() as folder:
+                tmp = Path(folder)
+                dist = tmp / "demo-pack" / "dist"
+                dist.mkdir(parents=True)
+                (dist / "demo.zip").write_text("zip", encoding="utf-8")
+                (dist / "SHA256SUMS.txt").write_text("sum", encoding="utf-8")
+                (tmp / "demo-pack" / "VALIDATION_REPORT.md").write_text("ok\n", encoding="utf-8")
+                # A stand-in gh: it records each call, and `view` answers whether the release exists.
+                gh = tmp / "bin" / "gh"
+                gh.parent.mkdir()
+                gh.write_text(f'#!/bin/sh\necho "$*" >> "{tmp}/calls"\n[ "$2" != view ] || exit {0 if exists else 1}\n',
+                              encoding="utf-8")
+                gh.chmod(0o755)
+                env = {**os.environ, "PATH": f"{gh.parent}{os.pathsep}{os.environ['PATH']}", "TAG": "demo-v1.0.0",
+                       "PACK": "demo-pack", "NAME": "demo", "VERSION": "1.0.0", "GITHUB_REPOSITORY": "owner/repo"}
+                subprocess.run(["bash", "-e", "-c", script], cwd=tmp, env=env, check=True)
+                calls = (tmp / "calls").read_text(encoding="utf-8").splitlines()
+                self.assertEqual([call.split()[1] for call in calls], expected)
+                self.assertIn("demo-pack/dist/demo.zip", calls[1])
+                self.assertIn("demo-pack/dist/SHA256SUMS.txt", calls[1])
+
     def test_checkout_is_pinned_at_a_version_that_keeps_annotated_tags(self):
         for workflow in sorted((REPO / ".github" / "workflows").glob("*.yml")):
             for line in workflow.read_text(encoding="utf-8").splitlines():

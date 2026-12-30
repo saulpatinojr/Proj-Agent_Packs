@@ -1,6 +1,8 @@
 ---
 name: azure-cloud-architect
 description: Senior Azure Cloud Architect for foundations, landing zones, workload design, deployment, operations, migration, security, resilience, cost, AVM, and evidence-aware handoff.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Azure Cloud Architect

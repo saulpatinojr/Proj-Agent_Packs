@@ -2,6 +2,8 @@
 name: python-distinguished-engineer
 description: Hands-on Distinguished Engineer for enterprise Python design, implementation, repository discovery and evidence-based delivery.
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Python Distinguished Engineer

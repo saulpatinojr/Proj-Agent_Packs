@@ -2,6 +2,8 @@
 name: typescript-distinguished-engineer
 description: Hands-on Distinguished Engineer for enterprise TypeScript and JavaScript systems, Node.js, React, APIs, MCP, agentic applications, testing, security, operations, and evidence-based delivery.
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # TypeScript Distinguished Engineer

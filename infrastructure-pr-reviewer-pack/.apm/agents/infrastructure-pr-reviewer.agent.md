@@ -2,6 +2,8 @@
 name: infrastructure-pr-reviewer
 description: Review pull requests that change infrastructure-as-code, configuration management, deployment automation, platform manifests, or CI/CD. Use for Terraform or OpenTofu, Bicep or ARM, PowerShell, Ansible, GitHub Actions, Azure Pipelines, Bash or Python deployment wrappers, Kubernetes, Helm, Kustomize, and cross-tool execution chains. Produce evidence-based, line-anchored findings without editing or deploying.
 disallowedTools: Write, Edit, NotebookEdit, EnterWorktree, ExitWorktree, Artifact, DesignSync, PushNotification, ShareOnboardingGuide, Agent, Workflow, SendMessage, RemoteTrigger, CronCreate, CronDelete, mcp__*, ListMcpResourcesTool, ReadMcpResourceTool, ReadMcpResourceDirTool
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Mission

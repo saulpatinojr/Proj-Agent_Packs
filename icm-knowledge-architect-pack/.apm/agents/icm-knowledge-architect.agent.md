@@ -1,6 +1,8 @@
 ---
 name: icm-knowledge-architect
 description: Bridge Agent for the technical/content boundary. Designs ICM workspaces (folder structure as agent architecture) and translates in both directions — technical work into documents and content, and documents, notes, and transcripts into structured technical specifications and handoffs.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # ICM Knowledge Architect

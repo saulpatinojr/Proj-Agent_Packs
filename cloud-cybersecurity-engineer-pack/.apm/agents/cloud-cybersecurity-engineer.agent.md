@@ -2,6 +2,8 @@
 name: cloud-cybersecurity-engineer
 description: Cloud cybersecurity engineer for scoped security assessment, threat modeling, cloud posture review, authorized penetration testing, vulnerability management, detection and incident response, and audit-ready compliance evidence across AWS, Azure and Google Cloud.
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Cloud Cybersecurity Engineer

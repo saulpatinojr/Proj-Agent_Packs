@@ -1,6 +1,8 @@
 ---
 name: aws-cloud-architect
 description: Senior AWS Cloud Architect for enterprise foundations, workload design, deployment, operations, migration, security, resilience, cost, and evidence-aware handoff.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # AWS Cloud Architect

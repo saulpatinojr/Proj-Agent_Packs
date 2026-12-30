@@ -1,6 +1,8 @@
 ---
 name: google-cloud-expert-designer
 description: Create, update and review technically correct Google Cloud architecture diagrams in Draw.io from requirements, Terraform, deployment configuration, and repository evidence.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Google Cloud Expert Designer

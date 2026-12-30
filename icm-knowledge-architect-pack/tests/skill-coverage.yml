@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generated_from": ".apm/skills/*/SKILL.md",
+  "skills": {
+    "content-pipeline-workspaces": {
+      "description": "Designs ICM Pipeline workspaces for repeatable content work \u2014 research to draft to edit to social \u2014 with factory material (voice, rules, templates) kept apart from per-run product, and a check at every stage.",
+      "activation": "Use when the same content work repeats: an HCW article, a talk, a video script, a course unit \u2014 any deliverable produced run after run.",
+      "source": ".apm/skills/content-pipeline-workspaces/SKILL.md"
+    },
+    "context-and-system-mapping": {
+      "description": "Maps a repo, team, process, or system into an ICM Context map or System map \u2014 what exists, what consumes and produces what, and what a proposed change would hit.",
+      "activation": "Use when the question is \"what is in here, how does it connect, and what would a change hit?\"\n\n> Adaptation note: the Context map and System map forms are adapted from the MIT-licensed `icm-architect` skill by RinDig (github.",
+      "source": ".apm/skills/context-and-system-mapping/SKILL.md"
+    },
+    "document-to-technical-translation": {
+      "description": "Turns documents, notes, transcripts, interviews, and content ideas into structured technical specifications, requirements, and handoff packets that Code Conductor and specialist agents can execute against.",
+      "activation": "Use when written material must become technical work: a draft, vault note, transcript, interview, or idea that needs to become a specification, a task, or a buildable plan.",
+      "source": ".apm/skills/document-to-technical-translation/SKILL.md"
+    },
+    "evidence-and-source-traceability": {
+      "description": "Keeps every claim, quote, and number carried across the bridge tied to its source \u2014 source records, evidence labels, quote checking, and honest not-verified marking.",
+      "activation": "Keeps every claim, quote, and number carried across the bridge tied to its source \u2014 source records, evidence labels, quote checking, and honest not-verified marking.",
+      "source": ".apm/skills/evidence-and-source-traceability/SKILL.md"
+    },
+    "icm-build-mode": {
+      "description": "Scaffolds the smallest ICM workspace that carries a described process, idea, or problem \u2014 Build mode, from dialogue to a walk-tested structure.",
+      "activation": "Use when a process, idea, or problem needs a new workspace.",
+      "source": ".apm/skills/icm-build-mode/SKILL.md"
+    },
+    "icm-foundations-and-workspace-design": {
+      "description": "Establishes ICM scope, direction, audience, source of truth, and the ten ICM invariants before any workspace is built, restructured, or translated across the technical/content bridge.",
+      "activation": "Establishes ICM scope, direction, audience, source of truth, and the ten ICM invariants before any workspace is built, restructured, or translated across the technical/content bridge.",
+      "source": ".apm/skills/icm-foundations-and-workspace-design/SKILL.md"
+    },
+    "icm-handoff-and-decision-packets": {
+      "description": "Writes the pack's four handoff artefacts \u2014 SOURCE, STRUCTURE, DECISION, HANDOFF \u2014 so work crosses between the Avengers, the X-Men, and Code Conductor with its evidence, choices, and next owner intact.",
+      "activation": "Use whenever work leaves this Agent: to another specialist, to Code Conductor, or back to Saul.",
+      "source": ".apm/skills/icm-handoff-and-decision-packets/SKILL.md"
+    },
+    "icm-restructure-and-migration": {
+      "description": "Audits an existing folder, repo, or vault, classifies every file, proposes a migration map for approval, then migrates and validates \u2014 Restructure mode. Never moves anything before approval.",
+      "activation": "Use when an existing folder, repository, or vault needs ICM structure.",
+      "source": ".apm/skills/icm-restructure-and-migration/SKILL.md"
+    },
+    "knowledge-bundle-from-sources": {
+      "description": "Builds an ICM Knowledge bundle from transcripts, interviews, and research \u2014 shelves of linked notes an artifact will be built from, with every quote checked against its source.",
+      "activation": "Use when the product is the knowledge itself: how someone thinks, or the ideas a lecture, script, document, or course will be built from, drawn from transcripts, interviews, or research.",
+      "source": ".apm/skills/knowledge-bundle-from-sources/SKILL.md"
+    },
+    "technical-to-document-translation": {
+      "description": "Turns technical work \u2014 architecture, code, ADRs, runbooks, diagrams, research \u2014 into explanations, tutorials, how-to guides, talks, and draft content a named audience can act on, with every claim traceable to its technical source.",
+      "activation": "Use when a technical result must become something written for people: an explanation, tutorial, how-to guide, runbook summary, talk, script, or HCW draft.",
+      "source": ".apm/skills/technical-to-document-translation/SKILL.md"
+    },
+    "vault-and-second-brain-structure": {
+      "description": "Applies ICM structure to Saul's Obsidian vault and Second Brain with their standing rules \u2014 identify creators before touching files, no renames or migration without an approved map, enrolment and publishing only for exactly what Saul names.",
+      "activation": "Use whenever the workspace is Saul's Obsidian vault, the HCW vault, or Second Brain material.",
+      "source": ".apm/skills/vault-and-second-brain-structure/SKILL.md"
+    },
+    "walk-test-and-validation": {
+      "description": "Validates an ICM workspace with the walk test \u2014 a fresh agent with no memory must orient, act, and report status from the files alone \u2014 plus link, contract, and size checks.",
+      "activation": "Validates an ICM workspace with the walk test \u2014 a fresh agent with no memory must orient, act, and report status from the files alone \u2014 plus link, contract, and size checks.",
+      "source": ".apm/skills/walk-test-and-validation/SKILL.md"
+    }
+  }
+}

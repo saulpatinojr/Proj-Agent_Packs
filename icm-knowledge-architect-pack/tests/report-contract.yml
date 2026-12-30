@@ -1,0 +1,23 @@
+handoff_artifacts:
+  - SOURCE
+  - STRUCTURE
+  - DECISION
+  - HANDOFF
+required_sections:
+  - scope_and_inputs
+  - direction_and_audience
+  - source_facts_and_evidence
+  - structure_proposed_or_changed
+  - translation_decisions
+  - checks_run
+  - output_files
+  - live_or_external_checks
+  - unresolved_risks
+  - next_safe_action
+evidence_labels:
+  - observed
+  - inferred
+  - designed
+  - structurally-validated
+  - live-verified
+  - not-verified

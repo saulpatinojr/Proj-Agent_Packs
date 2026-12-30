@@ -1,0 +1,46 @@
+pack: icm-knowledge-architect
+# Deployment shapes follow APM 0.40.0 ground truth:
+#   - Gemini CLI has no agents primitive: it receives skills, not an agent file.
+#   - Kiro skills live under .kiro/skills/.
+#   - Hermes receives skills and MCP from APM only; the full Hermes profile is produced
+#     only by the packs-sync converter.
+#   - Codex, Gemini, and Hermes compile the instruction file only after `apm compile`
+#     or the converter runs.
+# No target below has install-test evidence for this draft pack; every client status is
+# designed / not-verified.
+targets:
+  github-copilot:
+    agent_path: .github/agents/icm-knowledge-architect.agent.md
+    skill_root: .agents/skills
+    status: designed / not-verified
+  claude-code:
+    agent_path: .claude/agents/icm-knowledge-architect.md
+    skill_root: .claude/skills
+    status: designed / not-verified
+  openai-codex:
+    agent_path: .codex/agents/icm-knowledge-architect.toml
+    skill_root: .agents/skills
+    status: designed / not-verified
+    notes: Instruction file appears only after `apm compile` or the converter runs.
+  gemini-cli:
+    skill_root: .agents/skills
+    status: designed / not-verified
+    notes: Gemini CLI has no agents primitive, so no agent file is deployed; skills deploy. Instruction file appears only after `apm compile` or the converter runs.
+  kiro:
+    agent_path: .kiro/agents/icm-knowledge-architect.md
+    skill_root: .kiro/skills/
+    status: designed / not-verified
+    notes: Kiro skills live under .kiro/skills/ per APM 0.40.0; a live install was not verified.
+  hermes:
+    agent_path: null # No agent file: the full Hermes profile is produced by the packs-sync converter.
+    skill_root: null # APM deploys skills/MCP into the Hermes profile; paths are converter/APM-managed.
+    status: designed / not-verified
+    notes: APM deploys skills and MCP only; the full Hermes profile comes only from the packs-sync converter; the instruction file appears only after `apm compile` or the converter runs.
+  canonical-apm:
+    agent_path: .apm/agents/icm-knowledge-architect.agent.md
+    skill_root: .apm/skills
+    notes: Canonical source tree, not an install target.
+notes:
+  - Code Conductor's first-class clients are Codex, Claude Code, Gemini, Kiro, and GitHub Copilot; all five are listed above. Gemini receives skills only: it has no agents primitive.
+  - No client has install-test evidence for this pack; every status above is designed / not-verified.
+  - Any other Agent Skills client that reads SKILL.md can use the canonical .apm/skills tree directly.

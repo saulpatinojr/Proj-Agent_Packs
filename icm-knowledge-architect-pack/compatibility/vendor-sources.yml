@@ -1,0 +1,19 @@
+pack: icm-knowledge-architect
+official:
+  icm_paper:
+    url: https://arxiv.org/abs/2603.16021
+  agent_skills_format:
+    url: https://agentskills.io
+upstream:
+  icm_architect_skill:
+    url: https://github.com/RinDig/icm-architect
+    license: MIT
+    note: Method source for the ICM invariants, primitives, forms, Build and Restructure modes, and the walk test, as adapted in this pack's Skills. No upstream templates or scripts are copied in v1.0.0.
+integrations:
+  - apm
+  - obsidian
+  - code-conductor
+related_packs:
+  - cloud-documentation-archivist
+  - azure-cloud-architect
+  - aws-cloud-architect

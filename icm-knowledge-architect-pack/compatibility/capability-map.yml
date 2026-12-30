@@ -1,0 +1,14 @@
+pack: icm-knowledge-architect
+capabilities:
+  foundations_and_workspace_design: icm-foundations-and-workspace-design
+  build_mode: icm-build-mode
+  restructure_and_migration: icm-restructure-and-migration
+  technical_to_document: technical-to-document-translation
+  document_to_technical: document-to-technical-translation
+  knowledge_bundle_from_sources: knowledge-bundle-from-sources
+  context_and_system_mapping: context-and-system-mapping
+  walk_test_and_validation: walk-test-and-validation
+  handoff_and_decision_packets: icm-handoff-and-decision-packets
+  content_pipeline_workspaces: content-pipeline-workspaces
+  vault_and_second_brain_structure: vault-and-second-brain-structure
+  evidence_and_source_traceability: evidence-and-source-traceability

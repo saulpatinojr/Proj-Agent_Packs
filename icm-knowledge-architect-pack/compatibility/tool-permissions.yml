@@ -1,0 +1,12 @@
+# Declared tool permissions per agent (source of truth for vendor-specific generation).
+# APM copies the agents' frontmatter verbatim and does not translate tool names, so the
+# canonical agents omit vendor-specific `tools` keys and make no declaration that would
+# contradict this file; installers that generate vendor files themselves map the intents
+# declared here. The declared set is deliberately minimal: read and edit cover every task
+# in this pack. shell is included only for read-only discovery and parity hashing.
+# No web, mcp, or delegate intents are declared: no task in this pack needs them.
+version: 2
+agents:
+  icm-knowledge-architect:
+    intent: [read, edit, shell]
+    shell_justification: Read-only discovery (tree inventory, link checks) and parity hashing (file count and content hash) during approved migrations.

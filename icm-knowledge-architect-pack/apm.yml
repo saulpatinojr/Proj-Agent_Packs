@@ -1,0 +1,14 @@
+name: icm-knowledge-architect
+version: 1.0.0
+description: Bridge Agent between technical work and documentation/content, using ICM (Interpretable Context Methodology) workspaces. Technical to document, and document to technical.
+author: saulpatinojr
+license: MIT
+repository: https://github.com/saulpatinojr/Proj-Agent_Packs
+keywords: [icm, knowledge-architect, documentation, content, workspace, bridge]
+targets:
+  - copilot
+  - claude
+  - codex
+  - kiro
+  - gemini
+  - agent-skills

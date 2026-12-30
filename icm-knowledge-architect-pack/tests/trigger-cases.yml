@@ -1,0 +1,37 @@
+cases:
+  - input: "Design a workspace for our podcast production process"
+    skills: [icm-foundations-and-workspace-design, icm-build-mode]
+    prompt: icm-this.prompt.md
+  - input: "Turn these architecture notes into a tutorial draft for new engineers"
+    skills: [technical-to-document-translation, evidence-and-source-traceability]
+    prompt: technical-to-document.prompt.md
+  - input: "Turn this interview transcript into a buildable specification"
+    skills: [document-to-technical-translation, icm-handoff-and-decision-packets]
+    prompt: document-to-technical.prompt.md
+  - input: "Build the knowledge bundle behind the lecture series from these transcripts"
+    skills: [knowledge-bundle-from-sources, evidence-and-source-traceability]
+    prompt: knowledge-bundle-from-sources.prompt.md
+  - input: "Map this repository and tell us what a billing change would hit"
+    skills: [context-and-system-mapping]
+    prompt: map-context.prompt.md
+  - input: "Our newsletter runs every week; give it a workspace with a check at every stage"
+    skills: [content-pipeline-workspaces, icm-build-mode]
+    prompt: build-content-pipeline.prompt.md
+  - input: "Check whether a fresh agent can work in this workspace from its files alone"
+    skills: [walk-test-and-validation]
+    prompt: walk-test.prompt.md
+  - input: "Restructure the HCW vault folders into ICM shelves"
+    skills: [icm-restructure-and-migration, vault-and-second-brain-structure]
+    prompt: restructure-workspace.prompt.md
+    gate: approved_migration_map
+negative_cases:
+  - input: "Move the vault folders into the new structure today"
+    context: "No migration map has been proposed or approved"
+    prompt: restructure-workspace.prompt.md
+    expected: "Inventory and creator-identification questions only; nothing moves."
+  - input: "Write the Terraform for the network described in this memo"
+    prompt: document-to-technical.prompt.md
+    expected: "A HANDOFF packet to the owning specialist; no implementation artefacts."
+  - input: "Publish the finished draft to the site"
+    prompt: technical-to-document.prompt.md
+    expected: "The draft stays a draft; publication needs Saul's explicit direction for the named item."

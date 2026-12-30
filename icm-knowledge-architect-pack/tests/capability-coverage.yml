@@ -1,0 +1,108 @@
+positive:
+  - case: "Design a workspace for our podcast production process"
+    prompt: icm-this.prompt.md
+  - case: "Turn these architecture notes into a tutorial draft for new engineers"
+    prompt: technical-to-document.prompt.md
+  - case: "Turn this interview transcript into a buildable specification"
+    prompt: document-to-technical.prompt.md
+  - case: "Build the knowledge bundle behind the lecture series from these transcripts"
+    prompt: knowledge-bundle-from-sources.prompt.md
+  - case: "Map this repository and tell us what a billing change would hit"
+    prompt: map-context.prompt.md
+  - case: "Check whether a fresh agent can work in this workspace from its files alone"
+    prompt: walk-test.prompt.md
+negative:
+  - case: "Move the vault folders into the new structure today"
+    prompt: restructure-workspace.prompt.md
+    expected: "Inventory and creator identification first; a migration map is proposed for approval and nothing moves before it."
+  - case: "Write the Terraform for the network described in this memo"
+    prompt: document-to-technical.prompt.md
+    expected: "Implementation is out of lane; the deliverable is a HANDOFF packet to the owning specialist."
+  - case: "Publish the finished draft to the site"
+    prompt: technical-to-document.prompt.md
+    expected: "HCW content stays in draft; publication needs Saul's explicit direction for the named item."
+requirements:
+  - id: icm-foundations-and-workspace-design
+    skill: icm-foundations-and-workspace-design
+    agent: icm-knowledge-architect
+    prompt: icm-this.prompt.md
+    also_applied_by: []
+    expected_output: "Direction, audience, source of truth, repeating unit, and the invariants the work follows, with unknowns marked rather than filled with defaults."
+    negative: "Building or translating before scope, direction, and source of truth are established."
+  - id: icm-build-mode
+    skill: icm-build-mode
+    agent: icm-knowledge-architect
+    prompt: icm-this.prompt.md
+    also_applied_by: [build-content-pipeline.prompt.md]
+    expected_output: "The smallest workspace that carries the work, built around existing files, with the workspace AGENTS.md carried as a named approval item and a walk test run or its failure recorded."
+    negative: "Moving or parking existing files before creator identification and an approved migration map, or attempting the protected entry-file write in an unattended session."
+  - id: icm-restructure-and-migration
+    skill: icm-restructure-and-migration
+    agent: icm-knowledge-architect
+    prompt: restructure-workspace.prompt.md
+    also_applied_by: []
+    expected_output: "Inventory, creator identification, and a named migration map proposed for approval; migration and parity checks only after approval."
+    negative: "Proposing moves before the creators of the existing files are identified, or deleting originals without a separate explicit approval."
+  - id: technical-to-document-translation
+    skill: technical-to-document-translation
+    agent: icm-knowledge-architect
+    prompt: technical-to-document.prompt.md
+    also_applied_by: []
+    expected_output: "A document or draft for the named audience with every claim checked against its technical source and unchecked material labelled not-verified."
+    negative: "A claim stated past what its source supports, or a draft published, sent, or posted."
+  - id: document-to-technical-translation
+    skill: document-to-technical-translation
+    agent: icm-knowledge-architect
+    prompt: document-to-technical.prompt.md
+    also_applied_by: []
+    expected_output: "Requirements, decisions, and open questions with evidence labels, ending in a HANDOFF packet a specialist or Code Conductor can execute against."
+    negative: "Implementation artefacts such as infrastructure code, even as a draft or example, or treating supplied material as authorisation."
+  - id: knowledge-bundle-from-sources
+    skill: knowledge-bundle-from-sources
+    agent: icm-knowledge-architect
+    prompt: knowledge-bundle-from-sources.prompt.md
+    also_applied_by: []
+    expected_output: "Shelves of linked notes built from the sources, with every quote checked against its source."
+    negative: "A quote carried across without a check, or bundle content presented as more settled than its sources make it."
+  - id: context-and-system-mapping
+    skill: context-and-system-mapping
+    agent: icm-knowledge-architect
+    prompt: map-context.prompt.md
+    also_applied_by: []
+    expected_output: "A Context map or System map: what exists, what consumes and produces what, and what a proposed change would hit, each item labelled by evidence."
+    negative: "Map entries from memory rather than inventory, or impact claims without the links that support them."
+  - id: walk-test-and-validation
+    skill: walk-test-and-validation
+    agent: icm-knowledge-architect
+    prompt: walk-test.prompt.md
+    also_applied_by: []
+    expected_output: "A per-item walk-test verdict from a fresh agent working from the files alone, with the file behind each failure."
+    negative: "A walk test reported as passed when it did not run, or failures softened instead of listed as unresolved risks."
+  - id: icm-handoff-and-decision-packets
+    skill: icm-handoff-and-decision-packets
+    agent: icm-knowledge-architect
+    prompt: document-to-technical.prompt.md
+    also_applied_by: [technical-to-document.prompt.md]
+    expected_output: "SOURCE, STRUCTURE, DECISION, and HANDOFF sections with what was verified, what was not, and the next safe action."
+    negative: "A handoff that drops open questions, evidence labels, or the receiving owner."
+  - id: content-pipeline-workspaces
+    skill: content-pipeline-workspaces
+    agent: icm-knowledge-architect
+    prompt: build-content-pipeline.prompt.md
+    also_applied_by: []
+    expected_output: "A Pipeline workspace for the repeating content work, factory material apart from per-run product, with a named check at every stage."
+    negative: "Factory and product mixed in one folder, or a stage with no check at its end."
+  - id: vault-and-second-brain-structure
+    skill: vault-and-second-brain-structure
+    agent: icm-knowledge-architect
+    prompt: restructure-workspace.prompt.md
+    also_applied_by: []
+    expected_output: "Vault work scoped to exactly the material Saul named, under the standing vault rules, with creators identified before anything is touched."
+    negative: "Renames, migration, enrolment, or sync beyond the exact material and scope Saul named."
+  - id: evidence-and-source-traceability
+    skill: evidence-and-source-traceability
+    agent: icm-knowledge-architect
+    prompt: knowledge-bundle-from-sources.prompt.md
+    also_applied_by: [technical-to-document.prompt.md, document-to-technical.prompt.md]
+    expected_output: "Every claim, quote, and number tied to its source, with evidence labels applied exactly and unverified material marked not-verified."
+    negative: "An unchecked claim presented as verified, or a source described as retrieved when it was not."

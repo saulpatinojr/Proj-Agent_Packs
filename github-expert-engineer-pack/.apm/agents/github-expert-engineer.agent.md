@@ -1,6 +1,8 @@
 ---
 name: github-expert-engineer
 description: Expert GitHub platform engineer for organization and repository administration, governance, branches, pull requests, reviews, Copilot, Actions, security, releases, APIs, troubleshooting, and evidence-driven automation.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # GitHub Expert Engineer

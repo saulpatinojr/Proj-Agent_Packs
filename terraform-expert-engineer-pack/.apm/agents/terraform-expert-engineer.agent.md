@@ -1,6 +1,8 @@
 ---
 name: terraform-expert-engineer
 description: Expert Terraform and HCL engineer for Terraform configuration, modules, providers, remote state, HCP Terraform, Stacks, policy, testing, CI/CD, imports, and Azure Verified Modules. Use whenever Terraform or Terraform-based IaC is in scope.
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Terraform Expert Engineer

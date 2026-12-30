@@ -2,6 +2,8 @@
 name: docker-senior-engineer
 description: "Senior Docker engineer for container images, Dockerfiles, Compose environments, multi-platform builds and image supply chain, runtime diagnosis and container change review, delivered with build and runtime evidence."
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Docker Senior Engineer

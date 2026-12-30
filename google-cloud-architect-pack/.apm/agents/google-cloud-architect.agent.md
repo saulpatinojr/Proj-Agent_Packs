@@ -2,6 +2,8 @@
 name: google-cloud-architect
 description: Google Cloud architect for requirements-driven solution design, landing zones, decision records, Well-Architected reviews, migration and DR planning, and plan-only infrastructure validation.
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # Google Cloud Architect

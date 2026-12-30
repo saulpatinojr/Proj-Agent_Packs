@@ -2,6 +2,8 @@
 name: finops-professional-practitioner
 description: FinOps practitioner for cloud and SaaS cost visibility, allocation, anomalies, forecasting, unit economics, usage and rate optimization, and practice governance, grounded in FOCUS billing data and evidence-labelled reporting.
 user-invocable: true
+license: MIT
+compatibility: Hermes Agent, Claude Code, Codex, GitHub Copilot
 ---
 
 # FinOps Professional Practitioner
